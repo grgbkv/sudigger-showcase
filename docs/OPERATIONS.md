@@ -94,18 +94,19 @@ briefly and then broke is a different problem from knowing it never worked at al
 
 ## 4. Paying for a managed service that wasn't doing the job it was bought for
 
-The cloud bill was small enough to ignore, which is exactly why it was worth reading properly.
-Broken down by meter rather than by total:
+The cloud bill was easy to ignore, which is exactly why it was worth reading properly — not as a
+total, but broken down by meter:
 
-| Line | Share | What it actually was |
+| Line | Share of the bill | What it actually was |
 |---|---|---|
-| Container registry | 59% | A flat monthly fee to store one image |
+| Container registry | 59% | A flat fee to store one image |
 | Managed agent runtime | 41% | Serving dashboard queries from a 15 MB SQLite file |
-| The daily pipeline itself | **0%** | Inside the platform's free compute grant |
+| The daily pipeline itself | **negligible** | Inside the platform's free compute grant |
 
-The pipeline — the thing the system exists to do — was free. The entire bill was overhead. And
-the managed agent runtime, bought as an AI platform, was running **zero LLM calls**: seven job
-types, all of them plain SQL reads. An agent platform hosting a database read path.
+The pipeline — the thing the system exists to do — barely registered. The bill was overhead
+almost end to end. And the managed agent runtime, bought as an AI platform, was running **zero
+LLM calls**: seven job types, all of them plain SQL reads. An agent platform hosting a database
+read path.
 
 Replacing it took about two hundred lines. The correctness bar was equivalence, so I replayed
 thirty-five request shapes against both the old service and the new one and required identical
@@ -118,14 +119,17 @@ loudly" from "warm revalidation is best-effort and never blocks a reader" took i
 with no errors. **That bug was caught in a test I almost didn't write**, because the happy path
 worked fine and the feature was already "done".
 
-Result: €7.69 → €4.6 a month, with the remainder being the registry. One migration was
-considered and rejected: moving the image to a free registry would have traded passwordless
-authentication for a token needing rotation, and — decisively — the image contained a live API
-key while that registry's packages default to public. A cheaper bill is not worth a credential
-leak.
+Afterwards the registry fee was effectively all that remained. One migration was considered and
+rejected: moving the image to a free registry would have traded passwordless authentication for a
+token needing rotation, and — decisively — the image contained a live API key while that
+registry's packages default to public. A cheaper bill is not worth a credential leak.
 
-**The lesson:** read the bill by meter, not by total. "It's only a few euros" hid the fact that
-100% of it was overhead and that a service was categorically mismatched to its job.
+**The lesson:** read the bill by meter, not by total. A total small enough to ignore hid the fact
+that nearly all of it was overhead, and that a service was categorically mismatched to its job.
+
+A caveat worth stating, because it is the honest one: the running cost is *marginal*. It is low
+because the expensive work — building and verifying the corpus these signals are scored against —
+has already been done. A cheap month is not evidence that the system was cheap to build.
 
 ---
 

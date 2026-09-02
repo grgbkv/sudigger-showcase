@@ -6,7 +6,7 @@
 > scored partnership-ready startups across 12 countries and published daily dashboards the team
 > worked in — flagging funding rounds up to **107 days before public news** — including a $130M first-ever round at a $3.6B valuation, in a region where
 > commercial databases openly acknowledge a coverage gap. Since the internship ended it has run
-> unattended for under €5 a month, and its two longest leads landed with nobody watching.
+> unattended, and its two longest leads landed with nobody watching.
 >
 > **This is a showcase repository.** The production source and dataset are private (company
 > data + credentials); this repo documents the architecture, the design decisions, and the
@@ -19,13 +19,13 @@ the loop, the economics, and a browsable slice of the real dataset, on one page.
 
 | Metric | Value |
 |---|---|
-| Countries in production | 12 — CZ · EE · KZ · LV · LT · PL · RO · SK · HU · MD · UA · UZ |
+| Countries in production | 12 — Czechia, Estonia, Hungary, Kazakhstan, Latvia, Lithuania, Moldova, Poland, Romania, Slovakia, Ukraine, Uzbekistan |
 | Startups tracked | 5,633 active — 649 of them discovered autonomously since July (a further 1,216 low-signal registry rows tiered to a searchable archive, 2026-07-12) |
 | Partnership-ready top targets (4–5★) | 1,731 under the universal criteria (752 five-star); 1,336 under the original Microsoft-lens criteria still published daily to the team's Sheets |
 | Signal events logged | 10,863 over five months — 1,344 of them since July with no operator |
-| Funding rounds caught before public news | **10 verified**: DefendEye **−107d** · BOOKR Kids **−102d** (€6.1M Series A) · grid.online **−69d** · Oxylabs **−26d** ($130M first-ever round at $3.6B) · BirdyChat **−22d** · Kodesage **−21d** · TAPAYA **−16d** · DesignVerse **−9d** · Webout **−8d** · Edmund **−4d** — [receipts, and the candidates rejected by the same method](docs/CATCHES.md) |
+| Funding rounds caught before public news | **10 verified**: DefendEye **−107d**, BOOKR Kids **−102d** (€6.1M Series A), grid.online **−69d**, Oxylabs **−26d** ($130M first-ever round at $3.6B), BirdyChat **−22d**, Kodesage **−21d**, TAPAYA **−16d**, DesignVerse **−9d**, Webout **−8d**, Edmund **−4d** — [receipts, and the candidates rejected by the same method](docs/CATCHES.md) |
 | Catches while running fully unattended | 7 of the 10 — including both record leads, which arrived in August while the operator was gone |
-| Operating cost | **€4.6/month** cloud infrastructure + **$0** LLM (Gemini free tier) — the daily pipeline compute sits inside Azure's free grant; what's left on the bill is a container registry. ~5% of the LLM calls a naive full-refresh design would make |
+| Scoring economics | ~5% of the LLM calls a naive full-refresh design would make — the same decision that produces the early warning |
 | Team adoption | daily use by the partner-solutions team; final leads database delivered to the org |
 
 > **July 2026 — the universal pivot.** After the internship the cloud edition dropped the
@@ -39,7 +39,7 @@ the loop, the economics, and a browsable slice of the real dataset, on one page.
 > **August–September 2026 — the unattended months.** With nobody operating it, the pipeline
 > added 649 companies and produced its two longest catches (107 and 102 days). Then a
 > maintenance pass: a managed agent runtime that turned out to be running *zero* AI was
-> replaced by a 200-line Function (cloud bill €7.69 → €4.6/month); a full source audit replaced
+> replaced by a 200-line Function serving byte-identical output; a full source audit replaced
 > six dead feeds and restored job-board coverage from two countries to five; the dashboard's digest became a parsed, per-country view; and the ecosystem
 > briefs were moved into the weekly run so they can never go stale again. The operational
 > lessons — including a month-long scheduler failure traced to macOS quietly evicting the
@@ -106,7 +106,7 @@ for supported countries, live web scan for the rest. The full product design is 
 - [docs/CATCHES.md](docs/CATCHES.md) — **the receipts**: every early catch with internal timestamps + public news links, independently checkable
 - [docs/PRD.md](docs/PRD.md) — the product requirements doc for the productized version
 - [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md) — engineering decisions + operational war stories
-- [docs/OPERATIONS.md](docs/OPERATIONS.md) — what five months of running it unattended taught me: silent-success failures, a month-long outage and the two wrong diagnoses before the right one, and reading a cloud bill by meter
+- [docs/OPERATIONS.md](docs/OPERATIONS.md) — what five months of running it unattended taught me: silent-success failures, a month-long outage and the two wrong diagnoses before the right one, and retiring a managed service that was not doing its job
 - [docs/HARNESS.md](docs/HARNESS.md) — SUDigger redrawn as an agent harness (loop / tools / context / control gates)
 - [sample_data/real_top_targets_sample.csv](sample_data/real_top_targets_sample.csv) — 21 real 5★ targets across 11 countries (trimmed columns)
 - [sample_data/sample_targets.csv](sample_data/sample_targets.csv) — synthetic rows showing the **full** output schema
@@ -117,7 +117,7 @@ for supported countries, live web scan for the rest. The full product design is 
 - Production source code and credentials
 - Internal dashboard links
 
-*Built with Python · LLM enrichment via Gemini behind a fallback router (Azure OpenAI until
-July 2026) · Azure Container Apps Jobs + Static Web Apps · gspread / openpyxl / Microsoft Graph ·
-launchd. Designed, built, and operated by one person — with real credit due to the AI tooling that
+*Built in Python, with LLM enrichment behind a fallback router (Azure OpenAI until July 2026).
+Runs as an Azure Container Apps job with a Static Web App front end, on launchd locally, and
+publishes through gspread, openpyxl and Microsoft Graph. Designed, built, and operated by one person — with real credit due to the AI tooling that
 shared the work: Claude (Anthropic), Antigravity (Google), and Azure AI Foundry (Microsoft).*

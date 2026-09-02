@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SUDigger — signal-driven startup intelligence</title>
-<meta name="description" content="A startup-intelligence pipeline that surfaced ten funding rounds 4–107 days before public news across 12 CEE & Central Asia countries — and runs for under €5 a month. Architecture, receipts, and the candidates it rejected.">
+<meta name="description" content="A startup-intelligence pipeline that surfaced ten funding rounds 4–107 days before public news across 12 CEE & Central Asia countries. Architecture, receipts, and the candidates it rejected.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
       It discovered, verified and scored partnership-ready startups across 12 countries — and
       flagged ten funding rounds <strong>4–107 days before public coverage</strong>, in a region
       where commercial databases openly acknowledge a coverage gap. Since July it has run without
-      me — 649 companies and two record-length catches added on its own — for under €5 a month.</p>
+      me, adding 649 companies and both of its longest leads on its own.</p>
     <div class="stat-strip">
       <div class="stat"><span class="stat-n" data-count="12">0</span><span class="stat-l">countries in production</span></div>
       <div class="stat"><span class="stat-n" data-count="5633">0</span><span class="stat-l">startups tracked</span></div>
@@ -89,10 +89,10 @@
         1,114-call counterfactual — <strong>2.8%</strong>.</p>
     </div>
     <div class="card econ-card">
-      <h3>Cost of a seat</h3>
+      <h3>What the alternative costs</h3>
       <div class="seat-compare">
-        <div><span class="seat-price">€12.6k–25k</span><span class="seat-label">commercial database, per team, per year — and thinnest exactly in this region</span></div>
-        <div><span class="seat-price accent">under €5</span><span class="seat-label">SUDigger, per month, all-in, 12 countries — €4.6 of cloud infrastructure, $0 of LLM (free tier). The daily pipeline itself sits inside Azure's free compute grant; the bill is a container registry.</span></div>
+        <div><span class="seat-price">€12.6k–25k</span><span class="seat-label">a commercial database, per team, per year — and thinnest in exactly this region</span></div>
+        <div><span class="seat-price accent">10 rounds</span><span class="seat-label">surfaced here first, up to 107 days before those databases carried them</span></div>
       </div>
     </div>
   </div>
@@ -163,16 +163,17 @@
 <!-- ============================================================ FOOTER -->
 <footer>
   <div class="arc">
-    <div class="arc-item"><span class="arc-date">Mar 2026</span><span>first country live (CZ), local cron</span></div>
-    <div class="arc-item"><span class="arc-date">May 2026</span><span>9 countries · Sheets + Excel dashboards · first verified catches</span></div>
-    <div class="arc-item"><span class="arc-date">Jun 2026</span><span>12 countries · 4,751 companies delivered to the org · cloud pipeline (Azure Container Apps + Foundry hosted agent)</span></div>
-    <div class="arc-item"><span class="arc-date">Jul 2026</span><span>universal pivot — scoring & briefs for any cloud provider, VCs and ecosystems · live dashboard with digests, country briefs & 100 dossiers · weekly VC-portfolio monitor (95 funds) · two new verified catches incl. a $130M first-ever round · LLM moved from Azure OpenAI to Gemini behind a fallback router</span></div>
-    <div class="arc-item"><span class="arc-date">Aug 2026</span><span>the unattended months — 649 companies added on its own · two record catches: DefendEye −107d, BOOKR Kids −102d · a month-long scheduler mystery traced to macOS evicting the project to iCloud stubs; local scheduler moved to launchd · self-healing scan window so a missed day can never leave a gap</span></div>
-    <div class="arc-item"><span class="arc-date">Sep 2026</span><span>cost trim: a managed agent runtime that was running zero AI replaced by a 200-line Function — cloud bill €7.69 → €4.6/mo · source audit: 6 dead feeds replaced, job coverage 2 → 5 countries · dashboard rebuilt: parsed digests, weekly ecosystem briefs, dark mode</span></div>
+    <div class="arc-item"><span class="arc-date">Mar 2026</span><span>First country live. One scheduled job, one spreadsheet, Czechia only.</span></div>
+    <div class="arc-item"><span class="arc-date">May 2026</span><span>Nine countries, dashboards the team worked in daily, and the first rounds surfaced ahead of the press.</span></div>
+    <div class="arc-item"><span class="arc-date">Jun 2026</span><span>Twelve countries. The leads database is handed to the team it was built for, and the pipeline moves to the cloud to run itself.</span></div>
+    <div class="arc-item"><span class="arc-date">Jul 2026</span><span>The lens goes universal — scoring and briefs written for any cloud provider, investors and ecosystem programs rather than one vendor.</span></div>
+    <div class="arc-item"><span class="arc-date">Aug 2026</span><span>Two months with nobody operating it. It adds 649 companies and produces both of its longest leads, 107 and 102 days.</span></div>
+    <div class="arc-item"><span class="arc-date">Sep 2026</span><span>A maintenance pass: a managed service retired for one that did the job, dead sources replaced, job coverage restored, the dashboard rebuilt.</span></div>
   </div>
   <p>Designed, built and operated by one person — with real credit due to the AI tooling that
     shared the work: Claude (Anthropic), Antigravity (Google) and Azure AI Foundry (Microsoft).<br>
-    Python · Gemini behind a fallback router (Azure OpenAI until July) · Azure Container Apps Jobs + Static Web Apps · gspread / openpyxl / Microsoft Graph · launchd.<br>
+    Built in Python, with LLM enrichment behind a fallback router. Runs as an Azure Container
+    Apps job with a Static Web App front end, and on launchd locally.<br>
     <a href="https://github.com/grgbkv/sudigger-showcase">github.com/grgbkv/sudigger-showcase</a></p>
 </footer>
 

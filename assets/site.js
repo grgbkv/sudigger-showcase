@@ -34,8 +34,8 @@ function renderReceipts() {
     <div class="catch">
       <div class="catch-head">${c.flag} <strong>${c.company}</strong>
         <span class="badge ${c.unattended ? "unattended" : ""}">
-          ${c.unattended ? "unattended · " : ""}−${c.lead} days</span></div>
-      <div class="catch-dates">in the pipeline ${c.inPipeline} → public ${c.public} · ${c.round}</div>
+          ${c.unattended ? "unattended, " : ""}−${c.lead} days</span></div>
+      <div class="catch-dates">in the pipeline ${c.inPipeline}, public ${c.public} — ${c.round}</div>
       <div class="catch-how">${c.how}</div>
       ${c.links.length ? `<div class="catch-links">${
         c.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")
@@ -65,7 +65,7 @@ const LOOP = [
    "VC-portfolio monitor (95 funds), national registries — including Uzbekistan's IT Park API " +
    "(3,406 residents) — EU CORDIS, curated ecosystem reports."],
   ["Signal gate", "Only companies with a fresh signal reach the expensive step.",
-   "The core economic decision. A signal queue (funding · hiring · news · partnership) decides " +
+   "The core economic decision. A signal queue — funding, hiring, news, partnership — decides " +
    "who gets processed today. Everyone else keeps yesterday's score. Result: ~5% of the naive " +
    "cost — and the latency edge, because the system watches changes, not snapshots."],
   ["Geo-verify", "Is this company actually from this country?",
@@ -73,7 +73,7 @@ const LOOP = [
    "handling. Foreign branches registered locally for tax reasons get rejected with logged " +
    "reasoning — 4,266 verified / 139 relocated / 186 dropped in the v2 rollout."],
   ["Score + enrich", "5-indicator partnership fit; the LLM runs on a short leash.",
-   "B2B · SaaS · global scaling · ecosystem fit · performance — ternary Yes/No/Unclear, and " +
+   "B2B, SaaS, global scaling, ecosystem fit and performance, each a ternary Yes/No/Unclear where " +
    "Unclear counts as No: a company only scores on what can be evidenced. Enrichment fills " +
    "sector, one-liner, founder, funding stage."],
   ["Verify facts", "Nothing unverified reaches the dashboard.",
@@ -99,7 +99,7 @@ function renderLoop() {
     steps.querySelectorAll(".loop-step").forEach((el, j) =>
       el.classList.toggle("active", j === i));
     document.getElementById("loop-detail").innerHTML =
-      `<h3>${i + 1} · ${LOOP[i][0]}</h3><p>${LOOP[i][1]}</p>
+      `<h3>${i + 1}. ${LOOP[i][0]}</h3><p>${LOOP[i][1]}</p>
        <div class="prod"><strong>In production:</strong> ${LOOP[i][2]}</div>`;
   };
   const advance = () => select((current + 1) % LOOP.length);

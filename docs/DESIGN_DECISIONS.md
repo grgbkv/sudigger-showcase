@@ -62,13 +62,13 @@ the difference between "a tool the team tolerates" and "a tool the team trusts."
 | A funding round detected for a tracked company but never attached to its record | Cross-border coverage (Czech and Romanian feeds) reported a Hungarian company's Series A; the signal was filed under the feed's country, where no row existed, and the Hungarian row kept its old funding | Open. The catch itself is unaffected (the row was in the pipeline 102 days early); attribution of cross-border signals to the home catalog is the next fix |
 | Two of twelve ecosystem briefs "written" as one unreadable line | The model double-escaped its output; the length was normal, so a size check passed | Normalise escaped newlines; require ≥3 real headings before writing — the same structure-over-size rule as the pulse |
 
-## 6. Operating it for under €5 a month (Aug–Sep 2026)
+## 6. Retiring a managed service that was not doing its job (Aug–Sep 2026)
 
-The August cloud bill was €7.69. Read by meter, 59% of it was a container registry's flat fee
-and 41% was a managed agent runtime — which, on inspection, served seven job types over a 15 MB
-SQLite file and made **zero LLM calls**. An AI-agent platform doing a database's job. The daily
-pipeline itself cost nothing: thirty runs of ~570 s on two vCPUs sit inside the platform's free
-compute grant.
+Read by meter rather than by total, the cloud bill was almost entirely overhead. A container
+registry's flat fee accounted for 59% of it. The remaining 41% was a managed agent runtime
+which, on inspection, served seven job types over a 15 MB SQLite file and made **zero LLM
+calls** — an AI-agent platform doing a database's job. The daily pipeline, the thing the system
+exists to run, was not a meaningful line at all.
 
 The agent was replaced with a ~200-line Function that pulls the database from blob storage with a
 read-only token and runs the same SQL. Equivalence was tested by replaying 35 request shapes
@@ -78,17 +78,18 @@ have blown the platform's 45 s ceiling as user-visible errors. Splitting "cold s
 from "warm re-validation is best-effort, never blocks a reader" took it to 0.64 s and zero errors.
 Caught in test, not in production.
 
-LLM cost is $0: after the credits ran out in July, every call site was routed through a small
-router onto a free-tier model, with a per-machine rate limiter (the earlier per-process one let
+After the original credits ran out in July, every LLM call site was routed through a small
+router, with a per-machine rate limiter (the earlier per-process one let
 two concurrent scripts exceed the ceiling) and automatic degradation to a smaller model on 5xx.
 Where quality mattered — the weekly ecosystem briefs — the choice of model was measured on
 identical context rather than assumed: the larger model cited funding figures and named rounds;
 the smaller wrote correct but thin copy.
 
-Net: €7.69 → ~€4.6/month, all of it the registry, with a documented path to ~€0.05 (run the job
-from a public base image and fetch the code from blob). Rejected along the way: moving the image
-to a free registry, because it would have traded passwordless pulls for a rotating token and — the
-decisive point — the image contained a live API key and that registry's packages default to public.
+What remained afterwards was the registry fee, with a documented path to removing that too by
+running the job from a public base image and fetching the code from blob storage. One migration
+was considered and rejected: moving the image to a free registry would have traded passwordless
+pulls for a token needing rotation and — the decisive point — the image contained a live API key
+while that registry's packages default to public. A cheaper bill is not worth a credential leak.
 
 ## 7. Things deliberately NOT built
 
