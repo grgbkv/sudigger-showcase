@@ -302,6 +302,37 @@ const SYNTH_SAMPLE = [
 
 const CATCHES = [
  {
+  "company": "DefendEye",
+  "country": "PL",
+  "flag": "🇵🇱",
+  "inPipeline": "2026-05-03",
+  "public": "2026-08-18",
+  "lead": 107,
+  "round": "round led by NovaCapital (amount undisclosed) — Sunfish Partners, ff VC, Hard2beat and In-Q-Tel participating",
+  "how": "investor-portfolio watcher: found in Sunfish Partners' portfolio and scored 4★ at entry; Sunfish then took part in the round — third time this mechanism has fired (DesignVerse, grid.online, DefendEye)",
+  "links": [
+   ["PR Newswire", "https://www.prnewswire.com/news-releases/defendeye-secures-major-investment-led-by-novacapital-to-scale-production-of-the-worlds-first-autonomous-ai-drone-designed-for-first-responders-302853581.html"],
+   ["Dealroom", "https://app.dealroom.co/news/feed/defendeye-raises-funding-led-by-novacapital-to-scale-autonomous-ai-drone-for-first-responders"]
+  ],
+  "unattended": true
+ },
+ {
+  "company": "BOOKR Kids",
+  "country": "HU",
+  "flag": "🇭🇺",
+  "inPipeline": "2026-05-14",
+  "public": "2026-08-24",
+  "lead": 102,
+  "round": "€6.1M Series A led by TCEE Fund IV (3TS Capital Partners)",
+  "how": "curated-report ingestion scored it 4★ at entry, 102 days before the round — same mechanism as Kodesage",
+  "links": [
+   ["BOOKR", "https://bookrclass.com/blog/bookr-secures-6-million-euro-series-a-transaction/"],
+   ["The Recursive", "https://www.therecursive.com/hungarian-edtech-bookr-raises-eur6-1m-series-a-to-expand-global-reach/"],
+   ["EU-Startups", "https://www.eu-startups.com/2026/08/hungarys-bookr-kids-closes-e6-1-million-series-a-for-global-edtech-expansion"]
+  ],
+  "unattended": true
+ },
+ {
   "company": "grid.online",
   "country": "CZ",
   "flag": "🇨🇿",
@@ -313,7 +344,8 @@ const CATCHES = [
   "links": [
    ["Tech.eu", "https://tech.eu/2026/06/22/czech-logistics-startup-grid-online-lands-4m-after-growing-deliveries-10-in-a-year/"],
    ["EU-Startups", "https://www.eu-startups.com/2026/06/with-almost-2000-active-couriers-grid-online-raises-e4-million-to-expand-shared-last-mile-delivery-network"]
-  ]
+  ],
+  "unattended": true
  },
  {
   "company": "Oxylabs",
@@ -327,7 +359,8 @@ const CATCHES = [
   "links": [
    ["SiliconANGLE", "https://siliconangle.com/2026/07/09/web-data-scraping-infrastructure-startup-oxylabs-reels-130m-first-ever-funding-round/"],
    ["TFN", "https://techfundingnews.com/oxylabs-130m-warburg-pincus-3-6b-valuation/"]
-  ]
+  ],
+  "unattended": true
  },
  {
   "company": "BirdyChat",

@@ -46,10 +46,10 @@ daily digest.
 | `collect.py` | per-day collectors emit signals | `news_watcher.py`, `job_monitor.py`, `vc_scraper.py`, registry adapters |
 | `gate.py` | only fresh-signal companies pass to scoring; cost meter | `signal_processor.py` — the ~5%-of-full-refresh economy |
 | `verify.py` | geo gate, URL verification, conservative name cleaning, cross-script dedup | `geo_verifier_v2.py`, `enricher.py` cascade, `name_normalizer.py` |
-| `score.py` | 5-indicator partnership-fit scoring (deterministic stand-in for the LLM) | `scorer.py` on Azure OpenAI |
+| `score.py` | 5-indicator partnership-fit scoring (deterministic stand-in for the LLM) | `scorer.py` via `llm_router` (Gemini free tier, with model fallback; Azure OpenAI until July 2026) |
 | `state.py` | companies table, append-only changelog, score history | the per-country CSVs + `changelog.csv` + `score_history.csv` |
 | `publish.py` | dashboard + top-targets + digest; human columns preserved | `sheets_sync.py`, `excel_sync.py`, `executive_brief.py`, `daily_digest.py` |
-| `demo.py` | the 60-day replay loop | cron |
+| `demo.py` | the 60-day replay loop | launchd locally · Azure Container Apps Job in the cloud |
 
 The scoring stub is deliberately deterministic so the demo runs identically everywhere. In
 production that box is an LLM call — the harness around it is what this repo demonstrates

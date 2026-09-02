@@ -58,9 +58,11 @@ function renderReceipts() {
 
 /* ---------------------------------------------------------------- the loop */
 const LOOP = [
-  ["Collect", "Daily collectors watch ~30 curated sources per region.",
-   "news_watcher (5–11 RSS feeds per country), job_monitor (boards + APIs), vc_scraper " +
-   "(4–15 portfolios per country), national registries — including Uzbekistan's IT Park API " +
+  ["Collect", "Daily collectors watch ~200 curated sources across 12 countries.",
+   "news_watcher (102 RSS feeds across 12 countries; feeds rot, so the set is audited and " +
+   "repaired rather than assumed), " +
+   "job_monitor (6 job boards — sitemaps and JSON-LD where the APIs died), vc_scraper + a weekly " +
+   "VC-portfolio monitor (95 funds), national registries — including Uzbekistan's IT Park API " +
    "(3,406 residents) — EU CORDIS, curated ecosystem reports."],
   ["Signal gate", "Only companies with a fresh signal reach the expensive step.",
    "The core economic decision. A signal queue (funding · hiring · news · partnership) decides " +
@@ -79,9 +81,10 @@ const LOOP = [
    "conservative name cleaning — only when a legal suffix is detected; cross-script dedup " +
    "collapses Cyrillic/Latin duplicates."],
   ["Publish", "The product meets users where they already work.",
-   "Google Sheets + Excel-on-OneDrive rebuilt daily from CSV; Top-Targets brief, daily digest, " +
-   "weekly industry pulse. Human annotation columns are read before every rebuild and written " +
-   "back — in months of operation, no annotation was ever lost."],
+   "Google Sheets + Excel-on-OneDrive rebuilt daily from CSV for the original team; a live " +
+   "dashboard (Azure Static Web App) for everyone else — top targets, signals, daily digest, " +
+   "weekly pulse, per-country ecosystem briefs regenerated every Monday. Human annotation " +
+   "columns are read before every rebuild and written back — no annotation was ever lost."],
 ];
 
 function renderLoop() {
@@ -165,7 +168,8 @@ function renderTable() {
   document.getElementById("demo-table").innerHTML = head + body;
   document.getElementById("demo-foot").textContent = demoTab === "real"
     ? `${rows.length} of 21 rows shown — real 5★ targets, trimmed columns. The full database ` +
-      `(4,751 companies at the June 2026 delivery, 30+ columns) was delivered to the team it was built for.`
+      `(4,751 companies at the June 2026 delivery, 30+ columns) was delivered to the team it was built for; ` +
+      `the pipeline has since grown it to 5,633 on its own.`
     : `${rows.length} synthetic rows — invented companies showing the full production schema, ` +
       `including the five scoring indicators and the signal trail.`;
 }
@@ -186,55 +190,8 @@ function wireDemo() {
   renderChips(); renderTable();
 }
 
-/* ---------------------------------------------------------------- terminal replay */
-const TERM_LINES = [
-  ["", "SUDigger mini engine — replaying 60 synthetic days"],
-  ["dim", "=========================================================================="],
-  ["", "  day 03  + discovered   Aurora Robotics              2★ (registry:CZ)"],
-  ["", "  day 05  + discovered   Baltic Ledger                3★ (news:ee-startup-wire)"],
-  ["", "  day 07  ✗ geo-reject   Global Corp Prague           registered locally, HQ in US — foreign branch"],
-  ["hl", "  day 08  ▲ re-scored    Baltic Ledger                3★ → 4★ on vc_portfolio_add ← ENTERS TOP TARGETS"],
-  ["hl", "  day 12  ▲ re-scored    Aurora Robotics              2★ → 4★ on hiring_surge ← ENTERS TOP TARGETS"],
-  ["", "  day 17  ▲ re-scored    Baltic Ledger                4★ → 5★ on funding_event"],
-  ["", "  day 20  ▲ re-scored    Aurora Robotics              4★ → 5★ on partnership"],
-  ["dim", "  …"],
-  ["dim", "=========================================================================="],
-  ["", "CATCH REPORT"],
-  ["ok", "  Aurora Robotics  entered top targets day 12 · round announced day 30  →  18 DAYS BEFORE THE NEWS"],
-  ["ok", "  Baltic Ledger    entered top targets day 08 · round announced day 17  →  9 DAYS BEFORE THE NEWS"],
-  ["", ""],
-  ["", "COST METER"],
-  ["", "  scoring calls made:              31"],
-  ["", "  re-score-daily counterfactual: 1114"],
-  ["ok", "  signal-driven cost ratio:        2.8%"],
-];
-
-function renderTerminal() {
-  const body = document.getElementById("term-body");
-  let started = false;
-  const io = new IntersectionObserver(entries => {
-    if (!entries.some(e => e.isIntersecting) || started) return;
-    started = true;
-    io.disconnect();
-    body.textContent = "$ python3 -m engine\n";
-    let i = 0;
-    const push = () => {
-      if (i >= TERM_LINES.length) return;
-      const [cls, text] = TERM_LINES[i++];
-      const span = document.createElement("span");
-      if (cls) span.className = cls;
-      span.textContent = text + "\n";
-      body.appendChild(span);
-      setTimeout(push, i < 3 ? 350 : 140);
-    };
-    setTimeout(push, 400);
-  }, { threshold: 0.35 });
-  io.observe(body);
-}
-
 /* ---------------------------------------------------------------- boot */
 animateCounters();
 renderReceipts();
 renderLoop();
 wireDemo();
-renderTerminal();

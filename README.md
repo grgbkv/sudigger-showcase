@@ -4,8 +4,9 @@
 > with Microsoft's Enterprise Partner Solutions team in Central and Eastern Europe and Central
 > Asia. It discovered, verified, and
 > scored partnership-ready startups across 12 countries and published daily dashboards the team
-> worked in — flagging funding events up to **69 days before public news** — including a $130M first-ever round at a $3.6B valuation, in a region where
-> commercial databases openly acknowledge a coverage gap.
+> worked in — flagging funding rounds up to **107 days before public news** — including a $130M first-ever round at a $3.6B valuation, in a region where
+> commercial databases openly acknowledge a coverage gap. Since the internship ended it has run
+> unattended for under €5 a month, and its two longest leads landed with nobody watching.
 >
 > **This is a showcase repository.** The production source and dataset are private (company
 > data + credentials); this repo documents the architecture, the design decisions, and the
@@ -13,21 +14,18 @@
 
 **▶ [Interactive walkthrough](https://grgbkv.github.io/sudigger-showcase/)** — the receipts,
 the loop, the economics, and a browsable slice of the real dataset, on one page.
-**▶ Run the mechanism:** `python3 -m engine` — a clean-room [mini-engine](engine/README.md)
-replays the signal-driven loop on a synthetic 60-day world (zero dependencies, zero keys) and
-catches a "funding round" 18 days early at 2.8% of the naive scoring cost.
 
 ## Results
 
 | Metric | Value |
 |---|---|
 | Countries in production | 12 — CZ · EE · KZ · LV · LT · PL · RO · SK · HU · MD · UA · UZ |
-| Startups tracked | 4,985 active (a further 1,216 low-signal registry rows tiered to a searchable archive, 2026-07-12) |
-| Partnership-ready top targets (4–5★) | 1,507 under the universal criteria (2026-07); 982 under the original Microsoft-lens criteria |
-| Signal events logged | 9,519 over three months of largely unattended operation |
-| Funding rounds caught before public news | **8 verified**: grid.online **−69d** · Oxylabs **−26d** ($130M first-ever round at $3.6B) · BirdyChat **−22d** · Kodesage **−21d** · TAPAYA **−16d** · DesignVerse **−9d** · Webout **−8d** · Edmund **−4d** — [receipts with public links](docs/CATCHES.md) |
-| Catches while running fully unattended | 5 of the 8 (Kodesage, DesignVerse, Webout, grid.online, Oxylabs) landed with zero operator intervention |
-| Operating cost | tens of $/month — ~5% of a naive full-refresh design |
+| Startups tracked | 5,633 active — 649 of them discovered autonomously since July (a further 1,216 low-signal registry rows tiered to a searchable archive, 2026-07-12) |
+| Partnership-ready top targets (4–5★) | 1,731 under the universal criteria (752 five-star); 1,336 under the original Microsoft-lens criteria still published daily to the team's Sheets |
+| Signal events logged | 10,863 over five months — 1,344 of them since July with no operator |
+| Funding rounds caught before public news | **10 verified**: DefendEye **−107d** · BOOKR Kids **−102d** (€6.1M Series A) · grid.online **−69d** · Oxylabs **−26d** ($130M first-ever round at $3.6B) · BirdyChat **−22d** · Kodesage **−21d** · TAPAYA **−16d** · DesignVerse **−9d** · Webout **−8d** · Edmund **−4d** — [receipts, and the candidates rejected by the same method](docs/CATCHES.md) |
+| Catches while running fully unattended | 7 of the 10 — including both record leads, which arrived in August while the operator was gone |
+| Operating cost | **€4.6/month** cloud infrastructure + **$0** LLM (Gemini free tier) — the daily pipeline compute sits inside Azure's free grant; what's left on the bill is a container registry. ~5% of the LLM calls a naive full-refresh design would make |
 | Team adoption | daily use by the partner-solutions team; final leads database delivered to the org |
 
 > **July 2026 — the universal pivot.** After the internship the cloud edition dropped the
@@ -35,7 +33,17 @@ catches a "funding round" 18 days early at 2.8% of the naive scoring cost.
 > hyperscaler), venture investors, and startup-ecosystem programs**. The live dashboard grew
 > daily-digest, weekly-pulse and country-brief views plus 100 evidence-bound partnership
 > dossiers; a weekly VC-portfolio monitor watches 95 funds across 10 countries; and the
-> full history (news, jobs, digests) is retained instead of rotated.
+> full history (news, jobs, digests) is retained instead of rotated. LLM calls moved from
+> Azure OpenAI to Gemini behind a router that degrades to a smaller model on outages.
+>
+> **August–September 2026 — the unattended months.** With nobody operating it, the pipeline
+> added 649 companies and produced its two longest catches (107 and 102 days). Then a
+> maintenance pass: a managed agent runtime that turned out to be running *zero* AI was
+> replaced by a 200-line Function (cloud bill €7.69 → €4.6/month); a full source audit replaced
+> six dead feeds and restored job-board coverage from two countries to five; the dashboard's digest became a parsed, per-country view; and the ecosystem
+> briefs were moved into the weekly run so they can never go stale again. The operational
+> lessons — including a month-long scheduler failure traced to macOS quietly evicting the
+> project to iCloud stubs — are in [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md).
 
 ## Architecture
 
@@ -54,9 +62,11 @@ catches a "funding round" 18 days early at 2.8% of the naive scoring cost.
    ONLY companies with a fresh signal get re-scored (~5% the cost of refresh,
    and the reason events surface weeks before press coverage)
         │
- LAYER 4 — delivery (daily cron, unattended, self-reporting health)
-   Google Sheets + Excel-on-OneDrive dashboards · Top Targets brief
-   daily digest · weekly industry pulse
+ LAYER 4 — delivery (daily, unattended, self-reporting health)
+   local: launchd → Google Sheets + Excel-on-OneDrive · Top Targets brief
+   cloud: Container Apps Job → blob → Static Web App dashboard
+          top targets · signals · daily digest (parsed per country)
+          weekly pulse · weekly per-country ecosystem briefs
    (human annotation columns survive every automated rebuild)
 ```
 
@@ -76,7 +86,9 @@ A 16-file playbook makes new-country onboarding a <1-day task — country #12 (U
    Sheets and Excel, rebuilt daily around their manual annotations, not a new tool to adopt.
 
 More depth in [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md), including the failure modes
-I hit operating it (dead feeds, API rate limits, race conditions) and how each was fixed.
+I hit operating it (dead feeds, API rate limits, race conditions) and how each was fixed — and in
+[docs/OPERATIONS.md](docs/OPERATIONS.md), written after two months of it running with nobody
+watching.
 
 ## The scaling finding: window + engine
 
@@ -90,20 +102,22 @@ for supported countries, live web scan for the rest. The full product design is 
 ## What's in this repo
 
 - **[index.html](https://grgbkv.github.io/sudigger-showcase/)** — the interactive showcase site (static, no build step)
-- **[engine/](engine/README.md)** — the runnable mini-engine: the signal-driven loop, clean-room, on synthetic fixtures, with tests (`python3 -m unittest discover engine/tests`)
+- [engine/](engine/README.md) — a clean-room replay of the signal-driven loop on synthetic fixtures, with tests
 - [docs/CATCHES.md](docs/CATCHES.md) — **the receipts**: every early catch with internal timestamps + public news links, independently checkable
 - [docs/PRD.md](docs/PRD.md) — the product requirements doc for the productized version
 - [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md) — engineering decisions + operational war stories
+- [docs/OPERATIONS.md](docs/OPERATIONS.md) — what five months of running it unattended taught me: silent-success failures, a month-long outage and the two wrong diagnoses before the right one, and reading a cloud bill by meter
 - [docs/HARNESS.md](docs/HARNESS.md) — SUDigger redrawn as an agent harness (loop / tools / context / control gates)
 - [sample_data/real_top_targets_sample.csv](sample_data/real_top_targets_sample.csv) — 21 real 5★ targets across 11 countries (trimmed columns)
 - [sample_data/sample_targets.csv](sample_data/sample_targets.csv) — synthetic rows showing the **full** output schema
 
 ## What's deliberately NOT here
 
-- The dataset (4,751 companies at the June 2026 delivery; 4,985 tracked today) — delivered to the team it was built for; not mine to publish
+- The dataset (4,751 companies at the June 2026 delivery; 5,633 tracked today) — delivered to the team it was built for; not mine to publish
 - Production source code and credentials
 - Internal dashboard links
 
-*Built with Python · LLM enrichment via Azure OpenAI · gspread / openpyxl / Microsoft Graph ·
-cron. Designed, built, and operated by one person — with real credit due to the AI tooling that
+*Built with Python · LLM enrichment via Gemini behind a fallback router (Azure OpenAI until
+July 2026) · Azure Container Apps Jobs + Static Web Apps · gspread / openpyxl / Microsoft Graph ·
+launchd. Designed, built, and operated by one person — with real credit due to the AI tooling that
 shared the work: Claude (Anthropic), Antigravity (Google), and Azure AI Foundry (Microsoft).*

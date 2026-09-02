@@ -82,3 +82,22 @@ boxes don't change — they get adopted by the platform: the platform's schedule
 replace cron, its **per-agent identity + policy layer** formalizes the guardrail gates, and its
 **hosted loop** runs the pipeline. Porting SUDigger to the cloud is moving a hand-built harness
 onto a managed one, not learning a new paradigm.
+
+## What actually happened (postscript, September 2026)
+
+The engine was ported to a managed agent runtime in June, exactly as the section above
+anticipated — and then retired from it in September. Two findings from running it:
+
+- **The hosted agent never ran any AI.** Its job was to answer the dashboard's queries from a
+  15 MB SQLite file: seven job types, all SQL. It was an agent platform hosting a database read
+  path, at ~40% of the cloud bill. A ~200-line Function replaced it with byte-identical output.
+- **The platform's identity layer did not reach the container.** The managed identity that was
+  meant to formalise the guardrail gates could not authenticate to storage from inside the hosted
+  agent; a literal credential was the only working channel. The "per-agent identity + policy
+  layer" in the diagram above is what the platform promised, not what it delivered.
+
+What survived the move, unchanged: the hand-built harness itself — scheduled trigger, signal gate,
+verification gates, append-only state. The scheduled **trigger** is now a Container Apps Job and
+the **loop** is the same code. The conclusion stands, with one edit: porting to a managed runtime
+is moving a hand-built harness onto a managed one *only for the parts the runtime actually
+provides*. Verify each box, don't assume the platform adopts them.

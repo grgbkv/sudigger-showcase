@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SUDigger — signal-driven startup intelligence</title>
-<meta name="description" content="A startup-intelligence pipeline that surfaced funding rounds 4–69 days before public news across 12 CEE & Central Asia countries. Architecture, receipts, and a runnable mini-engine.">
+<meta name="description" content="A startup-intelligence pipeline that surfaced ten funding rounds 4–107 days before public news across 12 CEE & Central Asia countries — and runs for under €5 a month. Architecture, receipts, and the candidates it rejected.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -17,7 +17,6 @@
       <a href="#receipts">Receipts</a>
       <a href="#loop">How it works</a>
       <a href="#demo">Data</a>
-      <a href="#engine">Run it</a>
       <a href="https://github.com/grgbkv/sudigger-showcase" class="gh">GitHub</a>
     </div>
   </nav>
@@ -27,18 +26,19 @@
     <p class="hero-sub">A signal-driven pipeline I built and operated solo during my internship with
       Microsoft's Enterprise Partner Solutions team in Central and Eastern Europe and Central Asia.
       It discovered, verified and scored partnership-ready startups across 12 countries — and
-      flagged eight funding events <strong>4–69 days before public coverage</strong>, in a region
-      where commercial databases openly acknowledge a coverage gap.</p>
+      flagged ten funding rounds <strong>4–107 days before public coverage</strong>, in a region
+      where commercial databases openly acknowledge a coverage gap. Since July it has run without
+      me — 649 companies and two record-length catches added on its own — for under €5 a month.</p>
     <div class="stat-strip">
       <div class="stat"><span class="stat-n" data-count="12">0</span><span class="stat-l">countries in production</span></div>
-      <div class="stat"><span class="stat-n" data-count="4985">0</span><span class="stat-l">startups tracked</span></div>
-      <div class="stat"><span class="stat-n" data-count="1507">0</span><span class="stat-l">partnership-ready targets</span></div>
-      <div class="stat"><span class="stat-n" data-count="9519">0</span><span class="stat-l">signals in 3 months</span></div>
-      <div class="stat"><span class="stat-n" data-count="69">0</span><span class="stat-l">days — best lead on a round</span></div>
+      <div class="stat"><span class="stat-n" data-count="5633">0</span><span class="stat-l">startups tracked</span></div>
+      <div class="stat"><span class="stat-n" data-count="1731">0</span><span class="stat-l">partnership-ready targets</span></div>
+      <div class="stat"><span class="stat-n" data-count="10863">0</span><span class="stat-l">signals logged</span></div>
+      <div class="stat"><span class="stat-n" data-count="107">0</span><span class="stat-l">days — best lead on a round</span></div>
     </div>
     <div class="hero-ctas">
       <a class="btn primary" href="#receipts">See the receipts</a>
-      <a class="btn" href="#engine">Run the engine</a>
+      <a class="btn" href="#loop">How it works</a>
     </div>
   </div>
 </header>
@@ -54,8 +54,9 @@
   <div class="lead-chart" id="lead-chart"></div>
   <div class="catch-cards" id="catch-cards"></div>
   <div class="callout">
-    <strong>5 of the 8 catches landed while the system ran fully unattended</strong> — zero
-    operator intervention. The mechanism produces the latency, not the operator:
+    <strong>7 of the 10 catches landed while the system ran fully unattended</strong> — zero
+    operator intervention, and the two longest leads (107 and 102 days) arrived after the
+    internship ended, with no one watching. The mechanism produces the latency, not the operator:
     hiring, portfolio additions and local-language press move weeks before the press release, and
     the pipeline watches exactly those.
   </div>
@@ -84,14 +85,14 @@
         <div class="bar-track"><div class="bar full" data-w="100"></div></div><span class="bar-val">100%</span></div>
       <div class="bar-row"><span class="bar-label">signal-driven (production)</span>
         <div class="bar-track"><div class="bar signal" data-w="5"></div></div><span class="bar-val">~5%</span></div>
-      <p class="econ-note">The mini-engine in this repo reproduces the ratio on synthetic data:
-        31 scoring calls vs a 1,114-call counterfactual — <strong>2.8%</strong>.</p>
+      <p class="econ-note">Reproducible on synthetic data: 31 scoring calls against a
+        1,114-call counterfactual — <strong>2.8%</strong>.</p>
     </div>
     <div class="card econ-card">
       <h3>Cost of a seat</h3>
       <div class="seat-compare">
         <div><span class="seat-price">€12.6k–25k</span><span class="seat-label">commercial database, per team, per year — and thinnest exactly in this region</span></div>
-        <div><span class="seat-price accent">tens of $</span><span class="seat-label">SUDigger, per month, all-in (LLM + infra), 12 countries</span></div>
+        <div><span class="seat-price accent">under €5</span><span class="seat-label">SUDigger, per month, all-in, 12 countries — €4.6 of cloud infrastructure, $0 of LLM (free tier). The daily pipeline itself sits inside Azure's free compute grant; the bill is a container registry.</span></div>
       </div>
     </div>
   </div>
@@ -141,6 +142,15 @@
         lost — the difference between a tool the team tolerates and one it trusts.</p>
     </div>
     <div class="card decision">
+      <h3>A "saved" log line is not proof</h3>
+      <p>Three silent failures, one lesson. A weekly pulse "saved" with every section empty after
+        an LLM outage. Two country briefs "written" as one unreadable line of escaped newlines.
+        A country producing a header-only jobs file every day for months because one feed left the
+        employer field blank. Every output now passes a <em>structure</em> check, not a size check —
+        and a source audit found the silent one. Evidence beats the log line.
+        <a href="docs/OPERATIONS.md">Operating notes →</a></p>
+    </div>
+    <div class="card decision">
       <h3>What I deliberately didn't build</h3>
       <p>A Copilot chat agent as the pipeline — prototyped, measured, rejected: a chat agent
         answers from one live web pass and degrades under orchestration. The correct shape is the
@@ -150,35 +160,19 @@
   </div>
 </section>
 
-<!-- ============================================================ ENGINE -->
-<section id="engine">
-  <h2>Run the mechanism yourself</h2>
-  <p class="section-sub">The production source is private. So this repo carries a clean-room
-    <strong>mini-engine</strong> — the same loop on a synthetic 60-day world. Zero dependencies,
-    zero keys, deterministic.</p>
-  <div class="card terminal">
-    <div class="term-bar"><span></span><span></span><span></span>
-      <code>python3 -m engine</code></div>
-    <pre id="term-body">$ python3 -m engine</pre>
-  </div>
-  <p class="engine-links">
-    <a class="btn" href="engine/README.md">Engine README</a>
-    <a class="btn" href="docs/DESIGN_DECISIONS.md">Design decisions &amp; war stories</a>
-    <a class="btn" href="docs/CATCHES.md">The receipts</a>
-  </p>
-</section>
-
 <!-- ============================================================ FOOTER -->
 <footer>
   <div class="arc">
     <div class="arc-item"><span class="arc-date">Mar 2026</span><span>first country live (CZ), local cron</span></div>
     <div class="arc-item"><span class="arc-date">May 2026</span><span>9 countries · Sheets + Excel dashboards · first verified catches</span></div>
-    <div class="arc-item"><span class="arc-date">Jun 2026</span><span>12 countries · 4,985 companies · cloud pipeline (Azure Container Apps + Foundry) · leads database delivered to the org</span></div>
-    <div class="arc-item"><span class="arc-date">Jul 2026</span><span>universal pivot — scoring & briefs for any cloud provider, VCs and ecosystems · live dashboard with digests, country briefs & 100 dossiers · weekly VC-portfolio monitor (95 funds) · two new verified catches incl. a $130M first-ever round</span></div>
+    <div class="arc-item"><span class="arc-date">Jun 2026</span><span>12 countries · 4,751 companies delivered to the org · cloud pipeline (Azure Container Apps + Foundry hosted agent)</span></div>
+    <div class="arc-item"><span class="arc-date">Jul 2026</span><span>universal pivot — scoring & briefs for any cloud provider, VCs and ecosystems · live dashboard with digests, country briefs & 100 dossiers · weekly VC-portfolio monitor (95 funds) · two new verified catches incl. a $130M first-ever round · LLM moved from Azure OpenAI to Gemini behind a fallback router</span></div>
+    <div class="arc-item"><span class="arc-date">Aug 2026</span><span>the unattended months — 649 companies added on its own · two record catches: DefendEye −107d, BOOKR Kids −102d · a month-long scheduler mystery traced to macOS evicting the project to iCloud stubs; local scheduler moved to launchd · self-healing scan window so a missed day can never leave a gap</span></div>
+    <div class="arc-item"><span class="arc-date">Sep 2026</span><span>cost trim: a managed agent runtime that was running zero AI replaced by a 200-line Function — cloud bill €7.69 → €4.6/mo · source audit: 6 dead feeds replaced, job coverage 2 → 5 countries · dashboard rebuilt: parsed digests, weekly ecosystem briefs, dark mode</span></div>
   </div>
   <p>Designed, built and operated by one person — with real credit due to the AI tooling that
     shared the work: Claude (Anthropic), Antigravity (Google) and Azure AI Foundry (Microsoft).<br>
-    Python · Azure OpenAI · gspread / openpyxl / Microsoft Graph · cron.<br>
+    Python · Gemini behind a fallback router (Azure OpenAI until July) · Azure Container Apps Jobs + Static Web Apps · gspread / openpyxl / Microsoft Graph · launchd.<br>
     <a href="https://github.com/grgbkv/sudigger-showcase">github.com/grgbkv/sudigger-showcase</a></p>
 </footer>
 
