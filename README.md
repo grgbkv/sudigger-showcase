@@ -6,7 +6,8 @@
 > scored partnership-ready startups across 12 countries and published daily dashboards the team
 > worked in — flagging funding rounds up to **107 days before public news** — including a $130M first-ever round at a $3.6B valuation, in a region where
 > commercial databases openly acknowledge a coverage gap. Since the internship ended it has run
-> unattended, and its two longest leads landed with nobody watching.
+> unattended in the cloud — a scheduled Azure job feeding a live, access-controlled dashboard —
+> and its two longest leads landed with nobody watching.
 >
 > **This is a showcase repository.** The production source and dataset are private (company
 > data + credentials); this repo documents the architecture, the design decisions, and the
@@ -47,10 +48,17 @@ the loop, the economics, and a browsable slice of the real dataset, on one page.
 
 ## Architecture
 
+Today one codebase runs in two places. A scheduled Azure Container Apps job does the collecting,
+verifying and scoring, writes its state to blob storage, and serves a live dashboard — top
+targets, signals, daily digests and per-country ecosystem briefs — behind sign-in. The original
+local scheduler still runs the same pipeline for the team that was there first, keeping their
+Google Sheets and Excel workbooks current. Two delivery surfaces, one engine; neither is a
+rewrite of the other.
+
 ```
  LAYER 1 — curated ingestion (per country)
-   national registries · 5–11 RSS feeds · job boards · 4–15 VC portfolios
-   EU CORDIS · curated ecosystem reports
+   national registries, 5–11 RSS feeds, job boards, 4–15 VC portfolios,
+   EU CORDIS, curated ecosystem reports
         │
  LAYER 2 — universal processing
    geo-verification → name normalization (Latin+Cyrillic, cross-script dedup)
@@ -63,10 +71,10 @@ the loop, the economics, and a browsable slice of the real dataset, on one page.
    and the reason events surface weeks before press coverage)
         │
  LAYER 4 — delivery (daily, unattended, self-reporting health)
-   local: launchd → Google Sheets + Excel-on-OneDrive · Top Targets brief
+   local: launchd → Google Sheets + Excel-on-OneDrive, Top Targets brief
    cloud: Container Apps Job → blob → Static Web App dashboard
-          top targets · signals · daily digest (parsed per country)
-          weekly pulse · weekly per-country ecosystem briefs
+          top targets, signals, daily digest (parsed per country),
+          weekly pulse, weekly per-country ecosystem briefs
    (human annotation columns survive every automated rebuild)
 ```
 
@@ -82,8 +90,12 @@ A 16-file playbook makes new-country onboarding a <1-day task — country #12 (U
    HTTP-verified with content matching; every company is geo-verified before entering a country
    file; name auto-cleaning runs conservative-only after an aggressive version produced false
    positives. The dashboards earned trust because nothing in them is hallucinated.
-3. **Meet users where they live.** The team works in Sheets and Excel — so the product *is*
-   Sheets and Excel, rebuilt daily around their manual annotations, not a new tool to adopt.
+3. **Meet users where they live — and move when they move.** The BD team worked in Sheets and
+   Excel, so the product *was* Sheets and Excel, rebuilt daily around their manual annotations
+   rather than a new tool to adopt. When the audience widened past that team, the same principle
+   gave a different answer: the cloud edition publishes a live dashboard instead, while the
+   spreadsheets keep updating for the people who still live in them. The principle is the
+   constant; the surface is what changes.
 
 More depth in [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md), including the failure modes
 I hit operating it (dead feeds, API rate limits, race conditions) and how each was fixed — and in
