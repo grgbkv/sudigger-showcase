@@ -12,9 +12,9 @@ companies change nothing in a given week).
 monitor) emit events — funding, hiring, news, partnership. A weekly signal processor re-scores
 *only* companies with fresh events, logging every score change with its trigger.
 
-**Result:** ~5% the cost of full-refresh — and the latency record is the same mechanism: a
-hiring-surge signal re-scored BirdyChat 22 days before its round was announced. Watching deltas
-is simultaneously the cheap design and the early-warning design.
+**Result:** ~5% the cost of full-refresh, and a company's record is updated the day news about
+it lands instead of waiting for the next full pass. Watching deltas is the cheap design and the
+current one at the same time.
 
 ## 2. Verification as a hard gate (anti-hallucination)
 
@@ -59,7 +59,8 @@ the difference between "a tool the team tolerates" and "a tool the team trusts."
 | A weekly pulse "saved" with every LLM section empty (Jul 2026) | Model outage returned an empty dict; the deterministic footer rendered fine, so the file looked complete | Model-level fallback in the router (degrade, don't fail); every generated document now passes a **structure** check, not a size check |
 | A country producing a header-only jobs file every day since launch (found Sep 2026) | The feed set neither of the two fields the shared reader looks for; the employer name was in the title and the URL, so every listing arrived nameless and aggregation returned zero | Per-source extractor; and a live probe of all 111 sources, which found five more dead feeds and a job-board API that had 404'd for a month |
 | Evidence that a source "never worked" — which was wrong | A 30-day output purge (since removed) had deleted the files; the signal queue, which predates it, held 681 records from four days in April | Absence in a rotated output directory is not proof; check the append-only store before concluding |
-| A funding round detected for a tracked company but never attached to its record | Cross-border coverage (Czech and Romanian feeds) reported a Hungarian company's Series A; the signal was filed under the feed's country, where no row existed, and the Hungarian row kept its old funding | Open. The catch itself is unaffected (the row was in the pipeline 102 days early); attribution of cross-border signals to the home catalog is the next fix |
+| A funding round detected for a tracked company but never attached to its record | Cross-border coverage (Czech and Romanian feeds) reported a Hungarian company's Series A; the signal was filed under the feed's country, where no row existed, and the Hungarian row kept its old funding | Open. The company was still on the list 102 days before the round; attribution of cross-border signals to the home catalog is the next fix |
+| Days on the list read as a lead on the round | The early receipts counted the days between a company entering the catalog and its round going public. That number grows with the catalog's age, and a base-rate test showed the score does not predict rounds (4–5★ 2.5% vs 1.7% within 90 days) | Report coverage instead (48% of new rounds were already on the list) and publish the test next to the examples ([CATCHES.md](CATCHES.md)) |
 | Two of twelve ecosystem briefs "written" as one unreadable line | The model double-escaped its output; the length was normal, so a size check passed | Normalise escaped newlines; require ≥3 real headings before writing — the same structure-over-size rule as the pulse |
 
 ## 6. Retiring a managed service that was not doing its job (Aug–Sep 2026)

@@ -182,13 +182,14 @@ Honest status on a bug I found while verifying the receipts and have not yet fix
 in *other* countries, the resulting signal is filed under the reporting feed's country rather
 than the company's own. A Hungarian company's Series A was picked up by Czech coverage and
 recorded against Czechia; the Hungarian catalog row still shows its previous, smaller funding
-figure. The early detection was unaffected — the company was in the pipeline 102 days before the
-round — but the enrichment landed in the wrong place. The fix is to resolve a signal to the
+figure. The company itself was on the list 102 days before the
+round, but the enrichment landed in the wrong place. The fix is to resolve a signal to the
 company's home catalog rather than to the feed that surfaced it.
 
 **The hiring-surge detector has no receipt.** It is built, it fires, and it has escalated several
-companies on role-mix and headcount changes since July. None of them has announced a round. The
-mechanism is unproven, and saying so is more useful than waiting for a result that may not come.
+companies on role-mix and headcount changes since July: 79 by December. Four of them had funding
+news within 150 days, which is about what chance would give at the base rate. The mechanism is
+unproven, and saying so is more useful than waiting for a result that may not come.
 
 ---
 

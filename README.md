@@ -1,13 +1,14 @@
-# SUDigger — startup intelligence that beat PitchBook on latency
+# SUDigger: signal-driven startup intelligence for CEE and Central Asia
 
 > A signal-driven startup-intelligence pipeline I built and operated solo during my internship
 > with Microsoft's Enterprise Partner Solutions team in Central and Eastern Europe and Central
 > Asia. It discovered, verified, and
 > scored partnership-ready startups across 12 countries and published daily dashboards the team
-> worked in — flagging funding rounds up to **107 days before public news** — including a $130M first-ever round at a $3.6B valuation, in a region where
-> commercial databases openly acknowledge a coverage gap. Since the internship ended it has run
-> unattended in the cloud — a scheduled Azure job feeding a live, access-controlled dashboard —
-> and its two longest leads landed with nobody watching.
+> worked in, in a region where commercial databases openly acknowledge a coverage gap. Since the
+> internship ended it has run in the cloud: a scheduled Azure job feeding a live,
+> access-controlled dashboard. When a round is announced, the company is often already on the
+> list (98 of the 203 rounds it picked up between September and November 2026). It does not
+> predict who will raise next, and [the receipts](docs/CATCHES.md) show the test that says so.
 >
 > **This is a showcase repository.** The production source and dataset are private (company
 > data + credentials); this repo documents the architecture, the design decisions, and the
@@ -21,11 +22,11 @@ the loop, the economics, and a browsable slice of the real dataset, on one page.
 | Metric | Value |
 |---|---|
 | Countries in production | 12 — Czechia, Estonia, Hungary, Kazakhstan, Latvia, Lithuania, Moldova, Poland, Romania, Slovakia, Ukraine, Uzbekistan |
-| Startups tracked | 5,633 active — 649 of them discovered autonomously since July (a further 1,216 low-signal registry rows tiered to a searchable archive, 2026-07-12) |
-| Partnership-ready top targets (4–5★) | 1,731 under the universal criteria (752 five-star); 1,336 under the original Microsoft-lens criteria still published daily to the team's Sheets |
-| Signal events logged | 10,863 over five months — 1,344 of them since July with no operator |
-| Funding rounds caught before public news | **10 verified**: DefendEye **−107d**, BOOKR Kids **−102d** (€6.1M Series A), grid.online **−69d**, Oxylabs **−26d** ($130M first-ever round at $3.6B), BirdyChat **−22d**, Kodesage **−21d**, TAPAYA **−16d**, DesignVerse **−9d**, Webout **−8d**, Edmund **−4d** — [receipts, and the candidates rejected by the same method](docs/CATCHES.md) |
-| Catches while running fully unattended | 7 of the 10 — including both record leads, which arrived in August while the operator was gone |
+| Startups tracked | 5,408 geo-verified (5,777 rows in the country catalogs), 1,997 of them added since July; a further 1,216 low-signal registry rows sit in a searchable archive |
+| Partnership-ready top targets (4–5★) | 1,868 geo-verified under the universal criteria (778 five-star); 1,528 under the original Microsoft-lens criteria, still published daily to the team's Sheets |
+| Signal events logged | 15,173 over eight months (April to December 2026) |
+| New rounds already on the list | **98 of 203 (48%)** picked up from September to November were in companies already verified and scored, a median of 102 days earlier. Eight early examples, including Oxylabs' $130M first-ever round, are in the [receipts](docs/CATCHES.md) |
+| Funding prediction | **None.** Companies scored 4–5★ had a round picked up within 90 days 2.5% of the time, against 1.7% for the rest, and 0–2★ came in at 2.4%. The score measures partnership fit, not funding odds ([the test](docs/CATCHES.md#the-measurements-cloud-catalog-2026-12-03)) |
 | Scoring economics | ~5% of the LLM calls a naive full-refresh design would make — the same decision that produces the early warning |
 | Team adoption | daily use by the partner-solutions team; final leads database delivered to the org |
 
@@ -38,7 +39,7 @@ the loop, the economics, and a browsable slice of the real dataset, on one page.
 > Azure OpenAI to Gemini behind a router that degrades to a smaller model on outages.
 >
 > **August–September 2026 — the unattended months.** With nobody operating it, the pipeline
-> added 649 companies and produced its two longest catches (107 and 102 days). Then a
+> added 649 companies. Then a
 > maintenance pass: a managed agent runtime that turned out to be running *zero* AI was
 > replaced by a 200-line Function serving byte-identical output; a full source audit replaced
 > six dead feeds and restored job-board coverage from two countries to five; the dashboard's digest became a parsed, per-country view; and the ecosystem
@@ -68,7 +69,7 @@ rewrite of the other.
  LAYER 3 — signal loop                       ◄── the core idea
    daily collectors watch for funding / hiring / news / partnership signals;
    ONLY companies with a fresh signal get re-scored (~5% the cost of refresh,
-   and the reason events surface weeks before press coverage)
+   and each record is current the day news about it lands)
         │
  LAYER 4 — delivery (daily, unattended, self-reporting health)
    local: launchd → Google Sheets + Excel-on-OneDrive, Top Targets brief
@@ -84,8 +85,8 @@ A 16-file playbook makes new-country onboarding a <1-day task — country #12 (U
 ## The three design decisions that mattered
 
 1. **Signal-driven economics.** Watch *changes*, not snapshots. Re-score a company only when a
-   real-world signal lands. This single decision produced both the ~95% cost reduction and the
-   latency record — they're the same mechanism.
+   real-world signal lands. This single decision produced the ~95% cost reduction and keeps every
+   record current between full passes; they are the same mechanism.
 2. **Verification as a hard gate.** LLM-guessed LinkedIn slugs are ~90% broken, so every URL is
    HTTP-verified with content matching; every company is geo-verified before entering a country
    file; name auto-cleaning runs conservative-only after an aggressive version produced false
@@ -115,17 +116,17 @@ for supported countries, live web scan for the rest. The full product design is 
 
 - **[index.html](https://grgbkv.github.io/sudigger-showcase/)** — the interactive showcase site (static, no build step)
 - [engine/](engine/README.md) — a clean-room replay of the signal-driven loop on synthetic fixtures, with tests
-- [docs/CATCHES.md](docs/CATCHES.md) — **the receipts**: every early catch with internal timestamps + public news links, independently checkable
+- [docs/CATCHES.md](docs/CATCHES.md): **the receipts**. The coverage and prediction measurements, eight early examples with internal timestamps and public news links, and the candidates that did not hold up
 - [docs/PRD.md](docs/PRD.md) — the product requirements doc for the productized version
 - [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md) — engineering decisions + operational war stories
 - [docs/OPERATIONS.md](docs/OPERATIONS.md) — what five months of running it unattended taught me: silent-success failures, a month-long outage and the two wrong diagnoses before the right one, and retiring a managed service that was not doing its job
 - [docs/HARNESS.md](docs/HARNESS.md) — SUDigger redrawn as an agent harness (loop / tools / context / control gates)
-- [sample_data/real_top_targets_sample.csv](sample_data/real_top_targets_sample.csv) — 21 real 5★ targets across 11 countries (trimmed columns)
+- [sample_data/real_top_targets_sample.csv](sample_data/real_top_targets_sample.csv): 22 real 5★ targets across all 12 countries (trimmed columns, December 2026)
 - [sample_data/sample_targets.csv](sample_data/sample_targets.csv) — synthetic rows showing the **full** output schema
 
 ## What's deliberately NOT here
 
-- The dataset (4,751 companies at the June 2026 delivery; 5,633 tracked today) — delivered to the team it was built for; not mine to publish
+- The dataset (4,751 companies at the June 2026 delivery; 5,777 in the catalogs today) — delivered to the team it was built for; not mine to publish
 - Production source code and credentials
 - Internal dashboard links
 

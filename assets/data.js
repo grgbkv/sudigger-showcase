@@ -1,5 +1,5 @@
-// Data for the showcase site. REAL_SAMPLE = 21 real 5-star targets
-// (trimmed columns). SYNTH = synthetic rows showing the full schema.
+// Data for the showcase site. REAL_SAMPLE = 22 real 5-star targets across all 12 countries
+// (trimmed columns, cloud catalog 2026-12-03). SYNTH = synthetic rows showing the full schema.
 const REAL_SAMPLE = [
  {
   "company_name": "Better Stack",
@@ -7,35 +7,35 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "Internet, Software, Saas, Tech",
   "one_liner": "Better Stack provides observability and incident management tools for monitoring systems, logs, and uptime.",
-  "funding_stage": "Series B",
+  "raised": "$28.6M",
   "website": "betterstack.com"
  },
  {
-  "company_name": "Runecast",
+  "company_name": "Keboola",
   "country": "CZ",
   "score_total": "5",
-  "sector": "Cybersecurity",
-  "one_liner": "Software that helps enterprises detect and remediate configuration and security risks in IT environments.",
-  "funding_stage": "Seed",
-  "website": "runecast.com"
+  "sector": "B2B_SaaS",
+  "one_liner": "A cloud data platform for integrating, transforming, and preparing data for analytics and applications.",
+  "raised": "$36.5M",
+  "website": "https://www.keboola.com/"
  },
  {
-  "company_name": "Veriff",
+  "company_name": "Claimlane",
+  "country": "EE",
+  "score_total": "5",
+  "sector": "SaaS",
+  "one_liner": "Provides an aftersales product resolution platform that connects brands, retailers, and manufacturers to streamline returns and claims.",
+  "raised": "€5.6M",
+  "website": "https://claimlane.com"
+ },
+ {
+  "company_name": "Fractory",
   "country": "EE",
   "score_total": "5",
   "sector": "Other",
-  "one_liner": "A global identity verification platform for remote onboarding and fraud prevention.",
-  "funding_stage": "Series C+",
-  "website": "https://veriff.com"
- },
- {
-  "company_name": "BOTGUARD",
-  "country": "EE",
-  "score_total": "5",
-  "sector": "Cybersecurity",
-  "one_liner": "Botguard is a cybersecurity company that protects websites and online services from bot traffic and automated abuse.",
-  "funding_stage": "Series C+",
-  "website": "botguard.net"
+  "one_liner": "Fractory offers an online manufacturing platform that connects customers with metal fabrication suppliers for on-demand production.",
+  "raised": "€10.5M",
+  "website": "fractory.com"
  },
  {
   "company_name": "SEON",
@@ -43,7 +43,7 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "Cybersecurity",
   "one_liner": "SEON provides real-time fraud detection and risk intelligence software for fintechs, online merchants, and digital platforms.",
-  "funding_stage": "Series C+",
+  "raised": "$107.8M",
   "website": "seon.io"
  },
  {
@@ -52,17 +52,17 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "Legaltech",
   "one_liner": "Semeris uses AI to analyze legal and financial documents, helping financial institutions review contracts and extract structured legal insights.",
-  "funding_stage": "Series A",
+  "raised": "at least €3.66M",
   "website": "https://www.semeris.com"
  },
  {
-  "company_name": "Turing College",
-  "country": "LT",
+  "company_name": "Cerebra AI",
+  "country": "KZ",
   "score_total": "5",
-  "sector": "Edtech",
-  "one_liner": "Online education platform providing AI, data science and digital-skills upskilling and reskilling programs.",
-  "funding_stage": "Seed",
-  "website": "https://www.turingcollege.com"
+  "sector": "Healthtech",
+  "one_liner": "A Kazakhstani medical technology startup utilizing AI to improve the diagnosis of stroke and neurological conditions.",
+  "raised": "Not found",
+  "website": "https://cerebra.kz"
  },
  {
   "company_name": "Ligence",
@@ -70,8 +70,17 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "Healthtech",
   "one_liner": "Develops AI software for automated cardiac ultrasound and echocardiography analysis and reporting.",
-  "funding_stage": "Series A",
+  "raised": "€6M",
   "website": "https://ligence.io"
+ },
+ {
+  "company_name": "Turing College",
+  "country": "LT",
+  "score_total": "5",
+  "sector": "Edtech",
+  "one_liner": "Online education platform providing AI, data science and digital-skills upskilling and reskilling programs.",
+  "raised": "about €1.2M+",
+  "website": "https://www.turingcollege.com"
  },
  {
   "company_name": "Corebook.io",
@@ -79,26 +88,17 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "SaaS",
   "one_liner": "Corebook.io provides a SaaS platform for building and managing brand guidelines and brand assets.",
-  "funding_stage": "Seed",
+  "raised": "Not found",
   "website": "https://corebook.io"
  },
  {
-  "company_name": "printful",
+  "company_name": "DeskTime",
   "country": "LV",
   "score_total": "5",
-  "sector": "Ecommerce",
-  "one_liner": "Printful is a print-on-demand and fulfillment platform that helps businesses create, store, and ship custom merchandise.",
-  "funding_stage": "Series C+",
-  "website": "https://www.printful.com"
- },
- {
-  "company_name": "Visely",
-  "country": "MD",
-  "score_total": "5",
-  "sector": "Ecommerce",
-  "one_liner": "Visely provides personalized product recommendations and visual search tools for ecommerce merchants.",
-  "funding_stage": "Bootstrapped",
-  "website": "visely.io"
+  "sector": "SaaS",
+  "one_liner": "Provides time-tracking and productivity software for businesses and individuals.",
+  "raised": "Not found",
+  "website": "https://desktime.com"
  },
  {
   "company_name": "Personizely",
@@ -106,8 +106,17 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "SaaS",
   "one_liner": "Personizely offers on-site personalization, popups, forms and conversion-optimization tools for ecommerce websites.",
-  "funding_stage": "Bootstrapped",
+  "raised": "Not found",
   "website": "https://www.personizely.net"
+ },
+ {
+  "company_name": "Visely",
+  "country": "MD",
+  "score_total": "5",
+  "sector": "Ecommerce",
+  "one_liner": "Visely provides personalized product recommendations and visual search tools for ecommerce merchants.",
+  "raised": "Not found",
+  "website": "visely.io"
  },
  {
   "company_name": "Infermedica",
@@ -115,7 +124,7 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "Healthtech",
   "one_liner": "Infermedica builds AI-driven symptom checking and patient triage tools for healthcare providers, insurers, and digital health companies.",
-  "funding_stage": "Series B",
+  "raised": "$21M",
   "website": "https://infermedica.com"
  },
  {
@@ -124,8 +133,17 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "Fintech",
   "one_liner": "ZEN.COM offers digital payments, multi-currency accounts, cards, and shopping protection services for consumers and merchants.",
-  "funding_stage": "Series A",
+  "raised": "Not found",
   "website": "https://www.zen.com"
+ },
+ {
+  "company_name": "Pentest-Tools.com",
+  "country": "RO",
+  "score_total": "5",
+  "sector": "Cybersecurity",
+  "one_liner": "Provides a cloud-based platform for automated penetration testing and vulnerability scanning.",
+  "raised": "€1.1M",
+  "website": "https://pentest-tools.com"
  },
  {
   "company_name": "Videowise",
@@ -133,17 +151,17 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "SaaS",
   "one_liner": "Provides a shoppable video platform that helps e-commerce brands add, manage and measure product videos on their online stores.",
-  "funding_stage": "Series A",
+  "raised": "$4.2M",
   "website": "https://videowise.com"
  },
  {
-  "company_name": "Sessions",
-  "country": "RO",
+  "company_name": "Cloudtalk",
+  "country": "SK",
   "score_total": "5",
-  "sector": "SaaS",
-  "one_liner": "Sessions is an all-in-one customer-meeting platform combining video meetings, scheduling, agendas, collaboration, and AI notes.",
-  "funding_stage": "Series A",
-  "website": "https://sessions.us"
+  "sector": "Technology",
+  "one_liner": "A cloud-based call center and business phone software for sales and support teams.",
+  "raised": "$36M",
+  "website": "https://www.cloudtalk.io/"
  },
  {
   "company_name": "Solargis",
@@ -151,17 +169,8 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "SaaS",
   "one_liner": "Solargis provides solar-resource data, analytics, and software tools for assessing and operating photovoltaic projects.",
-  "funding_stage": "Bootstrapped",
+  "raised": "Not found",
   "website": "https://solargis.com"
- },
- {
-  "company_name": "Cloudtalk",
-  "country": "SK",
-  "score_total": "5",
-  "sector": "Technologie",
-  "one_liner": "A cloud-based call center and business phone software for sales and support teams.",
-  "funding_stage": "Series B",
-  "website": "https://www.cloudtalk.io/"
  },
  {
   "company_name": "Bookimed",
@@ -169,17 +178,17 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "Healthtech",
   "one_liner": "Bookimed is a medical-tourism marketplace that connects international patients with hospitals, clinics, and treatment programs abroad.",
-  "funding_stage": "Seed",
+  "raised": "$500K",
   "website": "https://bookimed.com"
  },
  {
-  "company_name": "Adwisely",
+  "company_name": "Zibra AI",
   "country": "UA",
   "score_total": "5",
-  "sector": "SaaS",
-  "one_liner": "Adwisely automates paid ad management for Shopify and WooCommerce merchants, helping ecommerce stores run and optimize campaigns.",
-  "funding_stage": "Seed",
-  "website": "https://www.adwisely.com"
+  "sector": "AI_ML",
+  "one_liner": "Zibra AI provides AI-assisted tools for generating and optimizing 3D assets, visual effects, and content for games and 3D applications.",
+  "raised": "$500K",
+  "website": "https://zibra.ai"
  },
  {
   "company_name": "Musaffa Financial Solutions",
@@ -187,7 +196,7 @@ const REAL_SAMPLE = [
   "score_total": "5",
   "sector": "Fintech",
   "one_liner": "Builds Islamic finance technology, including halal investing and Shariah-compliant screening tools.",
-  "funding_stage": "Seed",
+  "raised": "Not found",
   "website": "https://musaffa.com"
  }
 ];
@@ -309,12 +318,17 @@ const CATCHES = [
   "public": "2026-08-18",
   "lead": 107,
   "round": "round led by NovaCapital (amount undisclosed) — Sunfish Partners, ff VC, Hard2beat and In-Q-Tel participating",
-  "how": "investor-portfolio watcher: found in Sunfish Partners' portfolio and scored 4★ at entry; Sunfish then took part in the round — third time this mechanism has fired (DesignVerse, grid.online, DefendEye)",
+  "how": "entered from Sunfish Partners' published portfolio and scored 4★; Sunfish later took part in the round. Nothing in the pipeline pointed at the round itself",
   "links": [
-   ["PR Newswire", "https://www.prnewswire.com/news-releases/defendeye-secures-major-investment-led-by-novacapital-to-scale-production-of-the-worlds-first-autonomous-ai-drone-designed-for-first-responders-302853581.html"],
-   ["Dealroom", "https://app.dealroom.co/news/feed/defendeye-raises-funding-led-by-novacapital-to-scale-autonomous-ai-drone-for-first-responders"]
-  ],
-  "unattended": true
+   [
+    "PR Newswire",
+    "https://www.prnewswire.com/news-releases/defendeye-secures-major-investment-led-by-novacapital-to-scale-production-of-the-worlds-first-autonomous-ai-drone-designed-for-first-responders-302853581.html"
+   ],
+   [
+    "Dealroom",
+    "https://app.dealroom.co/news/feed/defendeye-raises-funding-led-by-novacapital-to-scale-autonomous-ai-drone-for-first-responders"
+   ]
+  ]
  },
  {
   "company": "BOOKR Kids",
@@ -324,13 +338,21 @@ const CATCHES = [
   "public": "2026-08-24",
   "lead": 102,
   "round": "€6.1M Series A led by TCEE Fund IV (3TS Capital Partners)",
-  "how": "curated-report ingestion scored it 4★ at entry, 102 days before the round — same mechanism as Kodesage",
+  "how": "entered from a curated Hungarian startup report and scored 4★ at entry; no signal before the announcement",
   "links": [
-   ["BOOKR", "https://bookrclass.com/blog/bookr-secures-6-million-euro-series-a-transaction/"],
-   ["The Recursive", "https://www.therecursive.com/hungarian-edtech-bookr-raises-eur6-1m-series-a-to-expand-global-reach/"],
-   ["EU-Startups", "https://www.eu-startups.com/2026/08/hungarys-bookr-kids-closes-e6-1-million-series-a-for-global-edtech-expansion"]
-  ],
-  "unattended": true
+   [
+    "BOOKR",
+    "https://bookrclass.com/blog/bookr-secures-6-million-euro-series-a-transaction/"
+   ],
+   [
+    "The Recursive",
+    "https://www.therecursive.com/hungarian-edtech-bookr-raises-eur6-1m-series-a-to-expand-global-reach/"
+   ],
+   [
+    "EU-Startups",
+    "https://www.eu-startups.com/2026/08/hungarys-bookr-kids-closes-e6-1-million-series-a-for-global-edtech-expansion"
+   ]
+  ]
  },
  {
   "company": "grid.online",
@@ -340,12 +362,17 @@ const CATCHES = [
   "public": "2026-06-22",
   "lead": 69,
   "round": "€4M round — J&T Ventures participating",
-  "how": "investor-portfolio watcher saw J&T's position ~10 weeks before the press (same mechanism as DesignVerse)",
+  "how": "entered from J&T Ventures' published portfolio, scored 0★ at the time; J&T later took part in the round",
   "links": [
-   ["Tech.eu", "https://tech.eu/2026/06/22/czech-logistics-startup-grid-online-lands-4m-after-growing-deliveries-10-in-a-year/"],
-   ["EU-Startups", "https://www.eu-startups.com/2026/06/with-almost-2000-active-couriers-grid-online-raises-e4-million-to-expand-shared-last-mile-delivery-network"]
-  ],
-  "unattended": true
+   [
+    "Tech.eu",
+    "https://tech.eu/2026/06/22/czech-logistics-startup-grid-online-lands-4m-after-growing-deliveries-10-in-a-year/"
+   ],
+   [
+    "EU-Startups",
+    "https://www.eu-startups.com/2026/06/with-almost-2000-active-couriers-grid-online-raises-e4-million-to-expand-shared-last-mile-delivery-network"
+   ]
+  ]
  },
  {
   "company": "Oxylabs",
@@ -355,12 +382,17 @@ const CATCHES = [
   "public": "2026-07-09",
   "lead": 26,
   "round": "$130M from Warburg Pincus at $3.6B — first-ever outside round",
-  "how": "tracked before a round that had never existed; claimed from the first clean pre-round record (a noisier April record is not counted)",
+  "how": "tracked before its first-ever outside round, counted from the first clean record (an April record carries a wrong description, so it does not count)",
   "links": [
-   ["SiliconANGLE", "https://siliconangle.com/2026/07/09/web-data-scraping-infrastructure-startup-oxylabs-reels-130m-first-ever-funding-round/"],
-   ["TFN", "https://techfundingnews.com/oxylabs-130m-warburg-pincus-3-6b-valuation/"]
-  ],
-  "unattended": true
+   [
+    "SiliconANGLE",
+    "https://siliconangle.com/2026/07/09/web-data-scraping-infrastructure-startup-oxylabs-reels-130m-first-ever-funding-round/"
+   ],
+   [
+    "TFN",
+    "https://techfundingnews.com/oxylabs-130m-warburg-pincus-3-6b-valuation/"
+   ]
+  ]
  },
  {
   "company": "BirdyChat",
@@ -370,7 +402,7 @@ const CATCHES = [
   "public": "2026-05-07",
   "lead": 22,
   "round": "€1.7M round",
-  "how": "hiring + news signals, rescored before announcement",
+  "how": "entered from Change Ventures' published portfolio; one news item the day before the round, no rescore",
   "links": [
    [
     "Arctic Startup",
@@ -380,8 +412,7 @@ const CATCHES = [
     "Mam Startup",
     "https://mamstartup.pl"
    ]
-  ],
-  "unattended": false
+  ]
  },
  {
   "company": "Kodesage",
@@ -391,7 +422,7 @@ const CATCHES = [
   "public": "2026-06-04",
   "lead": 21,
   "round": "$6.6M seed led by VentureFriends",
-  "how": "curated-report ingestion flagged it as a top target at entry",
+  "how": "entered from a curated Hungarian report that already listed an earlier €2.3M round, scored 4★ at entry",
   "links": [
    [
     "Tech.eu",
@@ -401,8 +432,7 @@ const CATCHES = [
     "BBJ",
     "https://bbj.hu/business/tech/innovation/hungarian-founded-kodesage-raises-usd-6-6-mln-to-modernize-legacy-enterprise-software/"
    ]
-  ],
-  "unattended": true
+  ]
  },
  {
   "company": "TAPAYA",
@@ -412,9 +442,8 @@ const CATCHES = [
   "public": "2026-04-29",
   "lead": 16,
   "round": "funding event",
-  "how": "discovery + momentum signals pre-announcement",
-  "links": [],
-  "unattended": false
+  "how": "entered from a job listing; no signal before the announcement",
+  "links": []
  },
  {
   "company": "DesignVerse",
@@ -424,7 +453,7 @@ const CATCHES = [
   "public": "2026-05-13",
   "lead": 9,
   "round": "$5.5M seed — the tracked investor joined the round",
-  "how": "investor-portfolio watcher saw the interest before the press did",
+  "how": "entered from Underline Ventures' published portfolio; Underline later took part in the round",
   "links": [
    [
     "Tech.eu",
@@ -434,36 +463,6 @@ const CATCHES = [
     "Romania Insider",
     "https://www.romania-insider.com/design-verse-seed-round-may-2026"
    ]
-  ],
-  "unattended": true
- },
- {
-  "company": "Webout",
-  "country": "CZ",
-  "flag": "🇨🇿",
-  "inPipeline": "2026-05-26",
-  "public": "2026-06-03",
-  "lead": 8,
-  "round": "€1.65M round",
-  "how": "round detected in local-language press before details went wide; rescored 2★→5★",
-  "links": [
-   [
-    "Startitup.sk",
-    "https://startitup.sk"
-   ]
-  ],
-  "unattended": true
- },
- {
-  "company": "Edmund",
-  "country": "CZ",
-  "flag": "🇨🇿",
-  "inPipeline": "2026-04-09",
-  "public": "2026-04-13",
-  "lead": 4,
-  "round": "funding event",
-  "how": "discovery signal days before announcement",
-  "links": [],
-  "unattended": false
+  ]
  }
 ];

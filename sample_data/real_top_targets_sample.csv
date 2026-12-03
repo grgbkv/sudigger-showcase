@@ -1,22 +1,23 @@
-company_name,country,score_total,sector,one_liner,funding_stage,website
-Better Stack,CZ,5,"Internet, Software, Saas, Tech","Better Stack provides observability and incident management tools for monitoring systems, logs, and uptime.",Series B,betterstack.com
-Runecast,CZ,5,Cybersecurity,Software that helps enterprises detect and remediate configuration and security risks in IT environments.,Seed,runecast.com
-Veriff,EE,5,Other,A global identity verification platform for remote onboarding and fraud prevention.,Series C+,https://veriff.com
-BOTGUARD,EE,5,Cybersecurity,Botguard is a cybersecurity company that protects websites and online services from bot traffic and automated abuse.,Series C+,botguard.net
-SEON,HU,5,Cybersecurity,"SEON provides real-time fraud detection and risk intelligence software for fintechs, online merchants, and digital platforms.",Series C+,seon.io
-Semeris,HU,5,Legaltech,"Semeris uses AI to analyze legal and financial documents, helping financial institutions review contracts and extract structured legal insights.",Series A,https://www.semeris.com
-Turing College,LT,5,Edtech,"Online education platform providing AI, data science and digital-skills upskilling and reskilling programs.",Seed,https://www.turingcollege.com
-Ligence,LT,5,Healthtech,Develops AI software for automated cardiac ultrasound and echocardiography analysis and reporting.,Series A,https://ligence.io
-Corebook.io,LV,5,SaaS,Corebook.io provides a SaaS platform for building and managing brand guidelines and brand assets.,Seed,https://corebook.io
-printful,LV,5,Ecommerce,"Printful is a print-on-demand and fulfillment platform that helps businesses create, store, and ship custom merchandise.",Series C+,https://www.printful.com
-Visely,MD,5,Ecommerce,Visely provides personalized product recommendations and visual search tools for ecommerce merchants.,Bootstrapped,visely.io
-Personizely,MD,5,SaaS,"Personizely offers on-site personalization, popups, forms and conversion-optimization tools for ecommerce websites.",Bootstrapped,https://www.personizely.net
-Infermedica,PL,5,Healthtech,"Infermedica builds AI-driven symptom checking and patient triage tools for healthcare providers, insurers, and digital health companies.",Series B,https://infermedica.com
-ZEN.COM,PL,5,Fintech,"ZEN.COM offers digital payments, multi-currency accounts, cards, and shopping protection services for consumers and merchants.",Series A,https://www.zen.com
-Videowise,RO,5,SaaS,"Provides a shoppable video platform that helps e-commerce brands add, manage and measure product videos on their online stores.",Series A,https://videowise.com
-Sessions,RO,5,SaaS,"Sessions is an all-in-one customer-meeting platform combining video meetings, scheduling, agendas, collaboration, and AI notes.",Series A,https://sessions.us
-Solargis,SK,5,SaaS,"Solargis provides solar-resource data, analytics, and software tools for assessing and operating photovoltaic projects.",Bootstrapped,https://solargis.com
-Cloudtalk,SK,5,Technologie,A cloud-based call center and business phone software for sales and support teams.,Series B,https://www.cloudtalk.io/
-Bookimed,UA,5,Healthtech,"Bookimed is a medical-tourism marketplace that connects international patients with hospitals, clinics, and treatment programs abroad.",Seed,https://bookimed.com
-Adwisely,UA,5,SaaS,"Adwisely automates paid ad management for Shopify and WooCommerce merchants, helping ecommerce stores run and optimize campaigns.",Seed,https://www.adwisely.com
-Musaffa Financial Solutions,UZ,5,Fintech,"Builds Islamic finance technology, including halal investing and Shariah-compliant screening tools.",Seed,https://musaffa.com
+company_name,country,score_total,sector,one_liner,raised,website
+Better Stack,CZ,5,"Internet, Software, Saas, Tech","Better Stack provides observability and incident management tools for monitoring systems, logs, and uptime.",$28.6M,betterstack.com
+Keboola,CZ,5,B2B_SaaS,"A cloud data platform for integrating, transforming, and preparing data for analytics and applications.",$36.5M,https://www.keboola.com/
+Claimlane,EE,5,SaaS,"Provides an aftersales product resolution platform that connects brands, retailers, and manufacturers to streamline returns and claims.",€5.6M,https://claimlane.com
+Fractory,EE,5,Other,Fractory offers an online manufacturing platform that connects customers with metal fabrication suppliers for on-demand production.,€10.5M,fractory.com
+SEON,HU,5,Cybersecurity,"SEON provides real-time fraud detection and risk intelligence software for fintechs, online merchants, and digital platforms.",$107.8M,seon.io
+Semeris,HU,5,Legaltech,"Semeris uses AI to analyze legal and financial documents, helping financial institutions review contracts and extract structured legal insights.",at least €3.66M,https://www.semeris.com
+Cerebra AI,KZ,5,Healthtech,A Kazakhstani medical technology startup utilizing AI to improve the diagnosis of stroke and neurological conditions.,Not found,https://cerebra.kz
+Ligence,LT,5,Healthtech,Develops AI software for automated cardiac ultrasound and echocardiography analysis and reporting.,€6M,https://ligence.io
+Turing College,LT,5,Edtech,"Online education platform providing AI, data science and digital-skills upskilling and reskilling programs.",about €1.2M+,https://www.turingcollege.com
+Corebook.io,LV,5,SaaS,Corebook.io provides a SaaS platform for building and managing brand guidelines and brand assets.,Not found,https://corebook.io
+DeskTime,LV,5,SaaS,Provides time-tracking and productivity software for businesses and individuals.,Not found,https://desktime.com
+Personizely,MD,5,SaaS,"Personizely offers on-site personalization, popups, forms and conversion-optimization tools for ecommerce websites.",Not found,https://www.personizely.net
+Visely,MD,5,Ecommerce,Visely provides personalized product recommendations and visual search tools for ecommerce merchants.,Not found,visely.io
+Infermedica,PL,5,Healthtech,"Infermedica builds AI-driven symptom checking and patient triage tools for healthcare providers, insurers, and digital health companies.",$21M,https://infermedica.com
+ZEN.COM,PL,5,Fintech,"ZEN.COM offers digital payments, multi-currency accounts, cards, and shopping protection services for consumers and merchants.",Not found,https://www.zen.com
+Pentest-Tools.com,RO,5,Cybersecurity,Provides a cloud-based platform for automated penetration testing and vulnerability scanning.,€1.1M,https://pentest-tools.com
+Videowise,RO,5,SaaS,"Provides a shoppable video platform that helps e-commerce brands add, manage and measure product videos on their online stores.",$4.2M,https://videowise.com
+Cloudtalk,SK,5,Technology,A cloud-based call center and business phone software for sales and support teams.,$36M,https://www.cloudtalk.io/
+Solargis,SK,5,SaaS,"Solargis provides solar-resource data, analytics, and software tools for assessing and operating photovoltaic projects.",Not found,https://solargis.com
+Bookimed,UA,5,Healthtech,"Bookimed is a medical-tourism marketplace that connects international patients with hospitals, clinics, and treatment programs abroad.",$500K,https://bookimed.com
+Zibra AI,UA,5,AI_ML,"Zibra AI provides AI-assisted tools for generating and optimizing 3D assets, visual effects, and content for games and 3D applications.",$500K,https://zibra.ai
+Musaffa Financial Solutions,UZ,5,Fintech,"Builds Islamic finance technology, including halal investing and Shariah-compliant screening tools.",Not found,https://musaffa.com

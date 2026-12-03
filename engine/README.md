@@ -24,8 +24,8 @@ Three things happen that mirror the real system's results:
 
 1. **The catch.** A company shows a hiring surge on day 12 and gets re-scored into the top
    targets — 18 days before its funding round is "announced" in the fixture news feed. A second
-   company is caught 9 days early via an investor-portfolio addition. This is the mechanism that
-   produced the production system's 4–22-day leads on six real funding rounds
+   company is caught 9 days early via an investor-portfolio addition. These are scripted fixtures
+   that show the loop working; in production the score turned out not to predict rounds
    ([receipts](../docs/CATCHES.md)).
 2. **The economics.** The cost meter counts scoring calls actually made vs. the
    re-score-everything-daily counterfactual. Signal-driven processing runs at a few percent of

@@ -26,16 +26,15 @@ function renderReceipts() {
   chart.innerHTML = CATCHES.map(c => `
     <div class="lead-row">
       <span class="lead-name">${c.flag} ${c.company}</span>
-      <div class="lead-track"><div class="lead-bar" data-w="${(c.lead / maxLead) * 100}">−${c.lead}d</div></div>
-      <span class="lead-days">before news</span>
+      <div class="lead-track"><div class="lead-bar" data-w="${(c.lead / maxLead) * 100}">${c.lead}d</div></div>
+      <span class="lead-days">on the list first</span>
     </div>`).join("");
 
   document.getElementById("catch-cards").innerHTML = CATCHES.map(c => `
     <div class="catch">
       <div class="catch-head">${c.flag} <strong>${c.company}</strong>
-        <span class="badge ${c.unattended ? "unattended" : ""}">
-          ${c.unattended ? "unattended, " : ""}−${c.lead} days</span></div>
-      <div class="catch-dates">in the pipeline ${c.inPipeline}, public ${c.public} — ${c.round}</div>
+        <span class="badge">${c.lead} days on the list</span></div>
+      <div class="catch-dates">on the list ${c.inPipeline}, round public ${c.public} — ${c.round}</div>
       <div class="catch-how">${c.how}</div>
       ${c.links.length ? `<div class="catch-links">${
         c.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")
@@ -59,15 +58,15 @@ function renderReceipts() {
 /* ---------------------------------------------------------------- the loop */
 const LOOP = [
   ["Collect", "Daily collectors watch ~200 curated sources across 12 countries.",
-   "news_watcher (102 RSS feeds across 12 countries; feeds rot, so the set is audited and " +
-   "repaired rather than assumed), " +
+   "news_watcher (118 RSS feeds across 12 countries; feeds rot, so each one's health is " +
+   "tracked and dead ones are replaced rather than assumed), " +
    "job_monitor (6 job boards — sitemaps and JSON-LD where the APIs died), vc_scraper + a weekly " +
    "VC-portfolio monitor (95 funds), national registries — including Uzbekistan's IT Park API " +
    "(3,406 residents) — EU CORDIS, curated ecosystem reports."],
   ["Signal gate", "Only companies with a fresh signal reach the expensive step.",
    "The core economic decision. A signal queue — funding, hiring, news, partnership — decides " +
    "who gets processed today. Everyone else keeps yesterday's score. Result: ~5% of the naive " +
-   "cost — and the latency edge, because the system watches changes, not snapshots."],
+   "cost, and a record that is current the day news about the company lands."],
   ["Geo-verify", "Is this company actually from this country?",
    "Deterministic ccTLD/blocklist checks plus an evidence-rich LLM pass with relocation " +
    "handling. Foreign branches registered locally for tax reasons get rejected with logged " +
@@ -119,7 +118,7 @@ function renderLoop() {
 const REAL_COLS = [
   ["company_name", "Company"], ["country", ""], ["score_total", "Score"],
   ["sector", "Sector"], ["one_liner", "What they do"],
-  ["funding_stage", "Stage"], ["website", "Website"],
+  ["raised", "Raised"], ["website", "Website"],
 ];
 const SYNTH_COLS = [
   ["company_name", "Company"], ["country", ""], ["score_total", "Score"],
@@ -167,9 +166,9 @@ function renderTable() {
 
   document.getElementById("demo-table").innerHTML = head + body;
   document.getElementById("demo-foot").textContent = demoTab === "real"
-    ? `${rows.length} of 21 rows shown — real 5★ targets, trimmed columns. The full database ` +
-      `(4,751 companies at the June 2026 delivery, 30+ columns) was delivered to the team it was built for; ` +
-      `the pipeline has since grown it to 5,633 on its own.`
+    ? `${rows.length} of 22 rows shown — real 5★ targets from the cloud catalog (December 2026), trimmed columns. ` +
+      `The full database (4,751 companies at the June 2026 delivery, 30+ columns) was delivered to the team ` +
+      `it was built for; the catalogs have since grown to 5,777 companies, 5,408 of them geo-verified.`
     : `${rows.length} synthetic rows — invented companies showing the full production schema, ` +
       `including the five scoring indicators and the signal trail.`;
 }

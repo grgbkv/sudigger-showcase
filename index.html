@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SUDigger — signal-driven startup intelligence</title>
-<meta name="description" content="A startup-intelligence pipeline that surfaced ten funding rounds 4–107 days before public news across 12 CEE & Central Asia countries. Architecture, receipts, and the candidates it rejected.">
+<meta name="description" content="A signal-driven startup-intelligence pipeline covering 12 CEE and Central Asia countries. Architecture, results, what the scoring can and cannot tell you, and the claims it no longer makes.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -21,21 +21,21 @@
     </div>
   </nav>
   <div class="hero-inner">
-    <h1>Startup intelligence that surfaced funding rounds<br>
-      <em>before the news did</em></h1>
+    <h1>Startup intelligence for the region<br>
+      <em>the big databases cover worst</em></h1>
     <p class="hero-sub">A signal-driven pipeline I built and operated solo during my internship with
       Microsoft's Enterprise Partner Solutions team in Central and Eastern Europe and Central Asia.
-      It discovered, verified and scored partnership-ready startups across 12 countries — and
-      flagged ten funding rounds <strong>4–107 days before public coverage</strong>, in a region
-      where commercial databases openly acknowledge a coverage gap. Since July it has run without
-      me — a scheduled job in the cloud feeding a live dashboard — adding 649 companies and both
-      of its longest leads on its own.</p>
+      It discovers, verifies and scores partnership-ready startups across 12 countries, in a region
+      where commercial databases openly acknowledge a coverage gap, and since July it has run as a
+      scheduled cloud job feeding a live dashboard. When a round is announced, the company is often
+      already on the list: <strong>98 of the 203 rounds</strong> it picked up between September and
+      November. It does not predict who will raise next, and the receipts show the test that says so.</p>
     <div class="stat-strip">
       <div class="stat"><span class="stat-n" data-count="12">0</span><span class="stat-l">countries in production</span></div>
-      <div class="stat"><span class="stat-n" data-count="5633">0</span><span class="stat-l">startups tracked</span></div>
-      <div class="stat"><span class="stat-n" data-count="1731">0</span><span class="stat-l">partnership-ready targets</span></div>
-      <div class="stat"><span class="stat-n" data-count="10863">0</span><span class="stat-l">signals logged</span></div>
-      <div class="stat"><span class="stat-n" data-count="107">0</span><span class="stat-l">days — best lead on a round</span></div>
+      <div class="stat"><span class="stat-n" data-count="5408">0</span><span class="stat-l">verified startups tracked</span></div>
+      <div class="stat"><span class="stat-n" data-count="1868">0</span><span class="stat-l">partnership-ready targets</span></div>
+      <div class="stat"><span class="stat-n" data-count="15173">0</span><span class="stat-l">signals logged</span></div>
+      <div class="stat"><span class="stat-n" data-count="48">0</span><span class="stat-l">% of new rounds already on the list</span></div>
     </div>
     <div class="hero-ctas">
       <a class="btn primary" href="#receipts">See the receipts</a>
@@ -49,17 +49,19 @@
 <!-- ============================================================ RECEIPTS -->
 <section id="receipts">
   <h2>The receipts</h2>
-  <p class="section-sub">Every internal timestamp is from the pipeline's append-only changelog;
-    every announcement date links to public coverage. Anyone can check the math.
-    <a href="docs/CATCHES.md">Full receipts →</a></p>
+  <p class="section-sub">Eight rounds from the first months, each one checked against the pipeline's
+    append-only changelog and linked to public coverage. The day count is how long the company had
+    been on the list when its round went public. That is a head start for whoever works the list,
+    not a forecast. <a href="docs/CATCHES.md">Full receipts, the measurements and the rejected candidates →</a></p>
   <div class="lead-chart" id="lead-chart"></div>
   <div class="catch-cards" id="catch-cards"></div>
   <div class="callout">
-    <strong>7 of the 10 catches landed while the system ran fully unattended</strong> — zero
-    operator intervention, and the two longest leads (107 and 102 days) arrived after the
-    internship ended, with no one watching. The mechanism produces the latency, not the operator:
-    hiring, portfolio additions and local-language press move weeks before the press release, and
-    the pipeline watches exactly those.
+    <strong>What the score does not do.</strong> Of the companies scored 4–5★ at the start of each
+    month from May to September, the pipeline picked up a round for 2.5% within the next 90 days;
+    for everyone else it was 1.7%, and the lowest-scored companies (0–2★) came in at 2.4%. The score measures partnership fit, not the odds of raising. What holds up is
+    coverage: 98 of the 203 rounds picked up between September and November were in companies the
+    pipeline had already verified and scored, a median of 102 days earlier. Long day counts mostly
+    reflect how long a company has been in the catalog.
   </div>
 </section>
 
@@ -93,7 +95,7 @@
       <h3>What the alternative costs</h3>
       <div class="seat-compare">
         <div><span class="seat-price">€12.6k–25k</span><span class="seat-label">a commercial database, per team, per year — and thinnest in exactly this region</span></div>
-        <div><span class="seat-price accent">10 rounds</span><span class="seat-label">surfaced here first, up to 107 days before those databases carried them</span></div>
+        <div><span class="seat-price accent">98 of 203</span><span class="seat-label">rounds picked up from September to November landed on companies already verified and scored here</span></div>
       </div>
     </div>
   </div>
@@ -102,8 +104,8 @@
 <!-- ============================================================ DEMO DASHBOARD -->
 <section id="demo">
   <h2>A slice of the real dataset</h2>
-  <p class="section-sub">21 real 5★ targets across 11 countries — trimmed columns from the
-    production database (the full dataset was delivered to the team it was built for).
+  <p class="section-sub">22 real 5★ targets across all 12 countries, trimmed columns from the
+    cloud catalog as of December 2026 (the full dataset was delivered to the team it was built for).
     Switch to the synthetic tab to see the full output schema.</p>
   <div class="card demo-card">
     <div class="demo-controls">
@@ -165,11 +167,12 @@
 <footer>
   <div class="arc">
     <div class="arc-item"><span class="arc-date">Mar 2026</span><span>First country live. One scheduled job, one spreadsheet, Czechia only.</span></div>
-    <div class="arc-item"><span class="arc-date">May 2026</span><span>Nine countries, dashboards the team worked in daily, and the first rounds surfaced ahead of the press.</span></div>
+    <div class="arc-item"><span class="arc-date">May 2026</span><span>Nine countries, and dashboards the team worked in daily.</span></div>
     <div class="arc-item"><span class="arc-date">Jun 2026</span><span>Twelve countries. The leads database is handed to the team it was built for, and the pipeline moves to the cloud to run itself.</span></div>
     <div class="arc-item"><span class="arc-date">Jul 2026</span><span>The lens goes universal — scoring and briefs written for any cloud provider, investors and ecosystem programs rather than one vendor.</span></div>
-    <div class="arc-item"><span class="arc-date">Aug 2026</span><span>Two months with nobody operating it. It adds 649 companies and produces both of its longest leads, 107 and 102 days.</span></div>
+    <div class="arc-item"><span class="arc-date">Aug 2026</span><span>Two months with nobody operating it. It keeps running and adds 649 companies.</span></div>
     <div class="arc-item"><span class="arc-date">Sep 2026</span><span>A maintenance pass: a managed service retired for one that did the job, dead sources replaced, job coverage restored, the dashboard rebuilt.</span></div>
+    <div class="arc-item"><span class="arc-date">Oct–Nov 2026</span><span>Health tracked per news feed, duplicate companies merged, founder names checked against evidence. The catalogs pass 5,700 companies.</span></div>
   </div>
   <p>Designed, built and operated by one person — with real credit due to the AI tooling that
     shared the work: Claude (Anthropic), Antigravity (Google) and Azure AI Foundry (Microsoft).<br>
