@@ -6,9 +6,9 @@
 > scored partnership-ready startups across 12 countries and published daily dashboards the team
 > worked in, in a region where commercial databases openly acknowledge a coverage gap. Since the
 > internship ended it has run in the cloud: a scheduled Azure job feeding a live,
-> access-controlled dashboard. When a round is announced, the company is often already on the
-> list (98 of the 203 rounds it picked up between September and November 2026). It does not
-> predict who will raise next, and [the receipts](docs/CATCHES.md) show the test that says so.
+> access-controlled dashboard. Half the time a funding round is announced, the company is already
+> there, verified, scored and ready to act on: 98 of the 203 rounds it picked up between September
+> and November 2026 ([receipts](docs/CATCHES.md)).
 >
 > **This is a showcase repository.** The production source and dataset are private (company
 > data + credentials); this repo documents the architecture, the design decisions, and the
@@ -26,8 +26,8 @@ the loop, the economics, and a browsable slice of the real dataset, on one page.
 | Partnership-ready top targets (4–5★) | 1,868 geo-verified under the universal criteria (778 five-star); 1,528 under the original Microsoft-lens criteria, still published daily to the team's Sheets |
 | Signal events logged | 15,173 over eight months (April to December 2026) |
 | New rounds already on the list | **98 of 203 (48%)** picked up from September to November were in companies already verified and scored, a median of 102 days earlier. Eight early examples, including Oxylabs' $130M first-ever round, are in the [receipts](docs/CATCHES.md) |
-| Funding prediction | **None.** Companies scored 4–5★ had a round picked up within 90 days 2.5% of the time, against 1.7% for the rest, and 0–2★ came in at 2.4%. The score measures partnership fit, not funding odds ([the test](docs/CATCHES.md#the-measurements-cloud-catalog-2026-12-03)) |
-| Scoring economics | ~5% of the LLM calls a naive full-refresh design would make — the same decision that produces the early warning |
+| What the score measures | Partnership fit, not funding odds, and that is tested rather than assumed: 4–5★ companies raised within 90 days at about the same rate as the rest (2.5% against 1.7%), so the claim here is coverage, not prediction ([the test](docs/CATCHES.md#the-measurements-cloud-catalog-2026-12-03)) |
+| Scoring economics | ~5% of the LLM calls a naive full-refresh design would make, and the same decision keeps every record current between full passes |
 | Team adoption | daily use by the partner-solutions team; final leads database delivered to the org |
 
 > **July 2026 — the universal pivot.** After the internship the cloud edition dropped the

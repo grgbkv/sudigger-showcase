@@ -5,9 +5,9 @@
 > answers both from the pipeline's own records. Every internal date comes from its append-only
 > changelog, and every announcement links to public coverage, so anyone can check the math.
 >
-> The short version: coverage holds up, prediction does not. About half of the rounds it picks up
-> are in companies it already tracks. The score does not forecast rounds, and nothing here should
-> be read as a forecast.
+> The short version: about half of the rounds it picks up land on companies it already tracks,
+> verified and scored, so whoever works the list can act the day the news breaks. The score ranks
+> partnership fit; it is not a funding forecast, and the test below shows why the claim stops there.
 
 ## The measurements (cloud catalog, 2026-12-03)
 

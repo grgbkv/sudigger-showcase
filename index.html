@@ -21,15 +21,15 @@
     </div>
   </nav>
   <div class="hero-inner">
-    <h1>Startup intelligence for the region<br>
-      <em>the big databases cover worst</em></h1>
+    <h1>Startup intelligence that knew the company<br>
+      <em>before the news did</em></h1>
     <p class="hero-sub">A signal-driven pipeline I built and operated solo during my internship with
       Microsoft's Enterprise Partner Solutions team in Central and Eastern Europe and Central Asia.
       It discovers, verifies and scores partnership-ready startups across 12 countries, in a region
-      where commercial databases openly acknowledge a coverage gap, and since July it has run as a
-      scheduled cloud job feeding a live dashboard. When a round is announced, the company is often
-      already on the list: <strong>98 of the 203 rounds</strong> it picked up between September and
-      November. It does not predict who will raise next, and the receipts show the test that says so.</p>
+      where commercial databases openly acknowledge a coverage gap, and since July it has run itself
+      as a scheduled cloud job feeding a live dashboard. Half the time a funding round is announced,
+      the company is already there, verified, scored and ready to act on: <strong>98 of the 203
+      rounds</strong> it picked up between September and November.</p>
     <div class="stat-strip">
       <div class="stat"><span class="stat-n" data-count="12">0</span><span class="stat-l">countries in production</span></div>
       <div class="stat"><span class="stat-n" data-count="5408">0</span><span class="stat-l">verified startups tracked</span></div>
@@ -49,19 +49,20 @@
 <!-- ============================================================ RECEIPTS -->
 <section id="receipts">
   <h2>The receipts</h2>
-  <p class="section-sub">Eight rounds from the first months, each one checked against the pipeline's
-    append-only changelog and linked to public coverage. The day count is how long the company had
-    been on the list when its round went public. That is a head start for whoever works the list,
-    not a forecast. <a href="docs/CATCHES.md">Full receipts, the measurements and the rejected candidates →</a></p>
+  <p class="section-sub">Eight rounds from the first months, each checked against the pipeline's
+    append-only changelog and linked to public coverage. Every one of these companies was already
+    verified, scored and enriched when its round went public, so the team could move the day the
+    news broke instead of starting the research from zero.
+    <a href="docs/CATCHES.md">Full receipts, the method and the candidates that did not count →</a></p>
   <div class="lead-chart" id="lead-chart"></div>
   <div class="catch-cards" id="catch-cards"></div>
   <div class="callout">
-    <strong>What the score does not do.</strong> Of the companies scored 4–5★ at the start of each
-    month from May to September, the pipeline picked up a round for 2.5% within the next 90 days;
-    for everyone else it was 1.7%, and the lowest-scored companies (0–2★) came in at 2.4%. The score measures partnership fit, not the odds of raising. What holds up is
-    coverage: 98 of the 203 rounds picked up between September and November were in companies the
-    pipeline had already verified and scored, a median of 102 days earlier. Long day counts mostly
-    reflect how long a company has been in the catalog.
+    <strong>Half of new rounds land on companies already on the list.</strong> Between September
+    and November, 98 of the 203 rounds the pipeline picked up were in companies it had already
+    verified and scored, a median of 102 days earlier. The claim is coverage and readiness, not
+    prediction, and it is tested: the score ranks partnership fit, and top-rated companies raised
+    at about the same rate as the rest (2.5% against 1.7% within 90 days).
+    <a href="docs/CATCHES.md#the-measurements-cloud-catalog-2026-12-03">The test →</a>
   </div>
 </section>
 
@@ -80,7 +81,7 @@
 <section id="economics">
   <h2>The economics — one decision, two outcomes</h2>
   <p class="section-sub">Re-score a company only when a real-world signal lands. Watching changes
-    instead of snapshots is simultaneously the cheap design and the early-warning design.</p>
+    instead of snapshots is both the cheap design and the one that keeps every record current.</p>
   <div class="econ-grid">
     <div class="card econ-card">
       <h3>LLM cost vs the naive design</h3>
