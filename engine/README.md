@@ -24,12 +24,12 @@ Three things happen that mirror the real system's results:
 
 1. **The catch.** A company shows a hiring surge on day 12 and gets re-scored into the top
    targets — 18 days before its funding round is "announced" in the fixture news feed. A second
-   company is caught 9 days early via an investor-portfolio addition. These are scripted fixtures
-   that show the loop working; in production the score turned out not to predict rounds
+   company is on the list 9 days before its round, via an investor-portfolio addition. These are
+   scripted fixtures that show the loop working; in production the score turned out not to predict rounds
    ([receipts](../docs/CATCHES.md)).
 2. **The economics.** The cost meter counts scoring calls actually made vs. the
    re-score-everything-daily counterfactual. Signal-driven processing runs at a few percent of
-   the naive cost — same code path that makes it cheap makes it early.
+   the naive cost, and the same code path that makes it cheap keeps every record current.
 3. **The gates.** A foreign company registered locally is rejected by geo-verification, a
    guessed LinkedIn URL fails verification and is recorded as "Not found" (never guessed), a
    Cyrillic duplicate («Иннотех» vs "Innotech OÜ") collapses via cross-script dedup, and human

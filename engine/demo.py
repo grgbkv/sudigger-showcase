@@ -116,7 +116,7 @@ def main():
     print("CATCH REPORT")
     for c in catches:
         print("  %-16s entered top targets day %02d · round announced day %02d"
-              "  →  %d DAYS BEFORE THE NEWS"
+              "  →  %d DAYS ON THE LIST"
               % (c["company"], c["flagged_day"], c["announced_day"], c["lead"]))
     print()
     print("COST METER")
@@ -128,9 +128,9 @@ def main():
           % (len(state.companies), n_targets, len(state.changelog)))
     print("OUT    %s" % dash)
     print()
-    print("The production system ran this loop daily over 12 countries and 4,751")
-    print("companies — six real funding rounds surfaced 4-22 days before public")
-    print("news. Receipts: docs/CATCHES.md")
+    print("The production system runs this loop daily over 12 countries. From September")
+    print("to November 2026, 98 of the 203 funding rounds it picked up were at companies")
+    print("already on its list. It does not predict rounds. Receipts: docs/CATCHES.md")
 
 
 if __name__ == "__main__":

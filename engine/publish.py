@@ -74,7 +74,7 @@ def publish_dashboard(state, meter, catches):
         for r in rows)
     catch_html = "".join(
         "<li><strong>%s</strong> — entered top targets day %d, round announced "
-        "day %d → <span class='lead'>%d days early</span></li>"
+        "day %d → <span class='lead'>%d days on the list</span></li>"
         % (html.escape(c["company"]), c["flagged_day"], c["announced_day"], c["lead"])
         for c in catches)
     style = """

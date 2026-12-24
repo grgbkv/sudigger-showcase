@@ -6,8 +6,8 @@
 ## 1. The job to be done
 
 > "As someone whose job is to *partner with* startups — not invest in them — show me which
-> companies in my territory are partnership-ready **right now**, before my competitors and
-> before the news cycle, without paying €15k/year or babysitting a research tool."
+> companies in my territory are partnership-ready **right now**, before my competitors, so I
+> can move the day news breaks, without paying €15k/year or babysitting a research tool."
 
 Incumbents (PitchBook, Dealroom, Crunchbase, Tracxn) score companies through an **investor
 lens** — valuations, rounds, cap tables. Partnership/BD teams ask different questions: is this
@@ -33,7 +33,8 @@ last week? No incumbent answers these natively.
 - vs regional directories: a *pipeline with daily signals and scoring*, not a static list.
 
 The moat is not the code — it's accumulated per-country curation (a 16-file source playbook ×
-12 countries × months of signal history) plus a latency record to prove it works.
+12 countries × months of signal history) plus a coverage record to show it works: 98 of the 203
+funding rounds it picked up from September to November 2026 were at companies already on the list.
 
 ## 4. Product shape — window + engine
 
@@ -81,7 +82,7 @@ cannot *be* the pipeline — it must be a window onto one).
 
 | Metric | Why |
 |---|---|
-| Latency: days-before-public-news on funding/partnership events | The headline differentiator (record: 22 days) |
+| Coverage: share of new funding rounds at companies already verified and scored | The headline claim (98 of 203, or 48%, from September to November 2026) |
 | Verified-fact rate on surfaces (target: 100%) | Trust is the product |
 | Weekly active use by the team | Adoption, not vanity row counts |
 | Cost per tracked company per month | Keeps the economics claim honest |
